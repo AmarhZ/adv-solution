@@ -75,6 +75,9 @@ textarea:focus-visible{outline:2px solid var(--altair);outline-offset:2px}
 .f{display:flex;flex-direction:column;gap:12px;max-width:560px}.f label{font-weight:500;font-size:.93rem}
 .msg{min-height:1.4em;font-size:.93rem}.msg.err{color:#ff9a9a}.msg.ok{color:#7cf0c2}
 .hp{position:absolute;left:-9999px}
+.art{max-width:720px}.art h2{margin:14px 0 6px}.art p{margin:0 0 1.1em;line-height:1.85;color:#cdd5f3}.art h3{font-size:1.3rem;margin:1.6em 0 .5em}
+.back{color:var(--vega);text-decoration:none;font-weight:500}.date{color:var(--mut);font-size:.9rem;margin-left:10px}
+a.card{display:block;text-decoration:none;color:inherit}.more{color:var(--altair);font-weight:600;font-size:.92rem;display:inline-block;margin-top:10px}
 </style></head><body>
 <canvas id="sky"></canvas>
 <header>
@@ -114,6 +117,8 @@ textarea:focus-visible{outline:2px solid var(--altair);outline-offset:2px}
 
 <section class="page" id="p-publikasi"><h2>Publikasi</h2><p class="sub">Berita, artikel, dan pengumuman terbaru dari kami.</p><div class="grid" id="pubGrid"></div></section>
 
+<section class="page" id="p-artikel"><div class="art" id="art"></div></section>
+
 <section class="page" id="p-admin"><h2>Panel admin</h2><p class="sub">Masuk untuk mengelola isi website.</p>
 <div id="loginBox" class="card" hidden style="max-width:420px"><h3>Masuk admin</h3>
 <form class="f" id="lForm" style="margin-top:14px"><label>Email<input name="email" type="email" required autocomplete="username"></label>
@@ -128,7 +133,7 @@ textarea:focus-visible{outline:2px solid var(--altair);outline-offset:2px}
 <tr><td>Informasi Publik</td><td>Dokumen dan permohonan</td><td><label class="sw"><input type="checkbox" checked><s></s></label></td></tr>
 <tr><td>Layanan</td><td>4 layanan</td><td><label class="sw"><input type="checkbox" checked><s></s></label></td></tr>
 <tr><td>Publikasi</td><td>Artikel dan berita</td><td><label class="sw"><input type="checkbox" checked><s></s></label></td></tr></table></div></div>
-<div class="sec" data-g="adm" data-s="pub"><div class="card"><div class="form"><input id="pT" placeholder="Judul publikasi"><select id="pK"><option>Berita</option><option>Artikel</option><option>Pengumuman</option></select><button class="btn" id="pAdd">Tambah</button></div><div class="wrap"><table><thead><tr><th>Judul</th><th>Kategori</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div></div></div>
+<div class="sec" data-g="adm" data-s="pub"><div class="card"><div class="form"><input id="pT" placeholder="Judul publikasi"><select id="pK"><option>Berita</option><option>Artikel</option><option>Pengumuman</option></select><textarea id="pB" placeholder="Isi artikel. Pisahkan paragraf dengan satu baris kosong. Awali baris dengan ## untuk subjudul." style="flex-basis:100%;min-height:150px" maxlength="20000"></textarea><button class="btn" id="pAdd">Tambah</button><button class="btn o" id="pCancel" hidden>Batal</button></div><div class="msg" id="pMsg" role="status" aria-live="polite"></div><div class="wrap"><table><thead><tr><th>Judul</th><th>Kategori</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div></div></div>
 <div class="sec" data-g="adm" data-s="msg"><div class="card wrap"><table><thead><tr><th>Pengirim</th><th>Pesan</th><th>Tanggal</th><th></th></tr></thead><tbody id="mBody"></tbody></table><p id="mEmpty" class="sub" style="margin:14px 0 0">Belum ada pesan masuk.</p></div></div>
 <div class="sec" data-g="adm" data-s="lay"><div class="card"><h3>Kelola layanan</h3><p>Tambah, ubah, atau urutkan layanan yang tampil di halaman Layanan. Akan dibuat pada tahap berikutnya.</p></div></div>
 <div class="sec" data-g="adm" data-s="set"><div class="card"><h3>Pengaturan umum</h3><div class="form" style="margin-top:14px"><input value="ADV Solution" aria-label="Nama situs"><input value="halo@advsolution.id" aria-label="Email"></div><button class="btn">Simpan perubahan</button></div></div>
@@ -138,9 +143,9 @@ textarea:focus-visible{outline:2px solid var(--altair);outline-offset:2px}
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const names=['beranda','profil','informasi','layanan','publikasi','admin'];
-function route(){let h=location.hash.slice(1);if(!names.includes(h))h='beranda';
+function route(){let h=location.hash.slice(1);const art=/^artikel-(\d+)$/.exec(h);if(art)h='artikel';else if(!names.includes(h))h='beranda';
 $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
-$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));window.page=h;scrollTo(0,0)}
+$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(h==='artikel'?'publikasi':h)));window.page=h;if(art)setTimeout(()=>loadArt(art[1]),0);scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 function tabs(box,sel,g){box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 $$('button',box).forEach(x=>x.classList.toggle('on',x===b));
@@ -155,8 +160,8 @@ const api=async(u,o={})=>{const r=await fetch(u,{credentials:'same-origin',...o,
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=x=>new Date(x).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 let pubs=[],msgs=[];
-function rp(){$('#pubGrid').innerHTML=pubs.length?pubs.map(p=>`<div class="card tilt"><span class="tag">${esc(p.k)}</span><h3 style="margin-top:12px">${esc(p.t)}</h3><p>Baca selengkapnya segera hadir.</p></div>`).join(''):'<p class="sub">Belum ada publikasi.</p>';
-$('#pBody').innerHTML=pubs.map(p=>`<tr><td>${esc(p.t)}</td><td><span class="tag">${esc(p.k)}</span></td><td><button class="mini" data-d="${p.id}">Hapus</button></td></tr>`).join('');$('#cPub').textContent=pubs.length}
+function rp(){$('#pubGrid').innerHTML=pubs.length?pubs.map(p=>`<a class="card tilt" href="#artikel-${p.id}"><span class="tag">${esc(p.k)}</span><span class="date">${fd(p.d)}</span><h3 style="margin-top:12px">${esc(p.t)}</h3><p>${esc((p.x||'').replace(/^## /gm,'').replace(/\s+/g,' ').trim()||'Belum ada ringkasan.')}</p><span class="more">Baca selengkapnya →</span></a>`).join(''):'<p class="sub">Belum ada publikasi.</p>';
+$('#pBody').innerHTML=pubs.map(p=>`<tr><td>${esc(p.t)}</td><td><span class="tag">${esc(p.k)}</span></td><td style="white-space:nowrap"><button class="mini" style="color:var(--vega);margin-right:6px" data-e="${p.id}">Ubah</button><button class="mini" data-d="${p.id}">Hapus</button></td></tr>`).join('');$('#cPub').textContent=pubs.length}
 function rm(){$('#mBody').innerHTML=msgs.map(m=>`<tr><td>${esc(m.name)}<br><small style="color:var(--mut)">${esc(m.email)}</small></td><td>${esc(m.body)}</td><td>${fd(m.created_at)}</td><td><button class="mini" data-m="${m.id}">Hapus</button></td></tr>`).join('');$('#mEmpty').hidden=msgs.length>0;$('#cMsg').textContent=msgs.length}
 async function loadPubs(){const r=await api('/api/publikasi');if(r.ok){pubs=r.d.items;rp()}}
 async function loadMsgs(){const r=await api('/api/pesan');if(r.ok){msgs=r.d.items;rm()}}
@@ -166,8 +171,22 @@ $('#lForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target)
 const r=await api('/api/auth',{method:'POST',body:{email:f.get('email'),password:f.get('password')}});
 if(r.ok){e.target.reset();m.textContent='';checkAuth()}else{m.className='msg err';m.textContent=r.d.error||'Gagal masuk. Coba lagi.'}};
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});msgs=[];checkAuth()};
-$('#pAdd').onclick=async()=>{const t=$('#pT').value.trim();if(t.length<3)return;const r=await api('/api/publikasi',{method:'POST',body:{t,k:$('#pK').value}});if(r.ok){$('#pT').value='';loadPubs()}else if(!(await api('/api/auth')).ok)checkAuth()};
-$('#pBody').onclick=async e=>{const d=e.target.dataset.d;if(d){await api('/api/publikasi?id='+d,{method:'DELETE'});loadPubs()}};
+const rb=t=>t.split(/\n{2,}/).map(b=>b.trim()).filter(Boolean).map(b=>{if(b.startsWith('## ')){const i=b.indexOf('\n'),h=i<0?b.slice(3):b.slice(3,i),r=i<0?'':b.slice(i+1).trim();return `<h3>${esc(h)}</h3>`+(r?`<p>${esc(r).replace(/\n/g,'<br>')}</p>`:'')}return `<p>${esc(b).replace(/\n/g,'<br>')}</p>`}).join('');
+async function loadArt(id){const el=$('#art');el.innerHTML='<p class="sub">Memuat…</p>';const r=await api('/api/publikasi?id='+id);
+el.innerHTML='<a class="back" href="#publikasi">← Kembali ke publikasi</a>'+(r.ok?`<div style="margin-top:26px"><span class="tag">${esc(r.d.k)}</span><span class="date">${fd(r.d.d)}</span></div><h2>${esc(r.d.t)}</h2><div style="margin-top:22px">${r.d.b?rb(r.d.b):'<p>Isi artikel belum ditulis.</p>'}</div>`:`<h2 style="margin-top:26px">Artikel tidak ditemukan</h2>`)}
+let editId=null;
+function pReset(){editId=null;$('#pT').value='';$('#pB').value='';$('#pK').value='Berita';$('#pAdd').textContent='Tambah';$('#pCancel').hidden=true}
+function pNote(t,c){const m=$('#pMsg');m.className='msg '+(c||'');m.textContent=t||''}
+$('#pCancel').onclick=()=>{pReset();pNote('')};
+$('#pAdd').onclick=async()=>{const t=$('#pT').value.trim();if(t.length<3){pNote('Judul minimal 3 karakter.','err');return}
+const body={t,k:$('#pK').value,b:$('#pB').value};
+const r=editId?await api('/api/publikasi?id='+editId,{method:'PUT',body}):await api('/api/publikasi',{method:'POST',body});
+if(r.ok){pNote(editId?'Perubahan tersimpan.':'Publikasi ditambahkan.','ok');pReset();loadPubs()}
+else if(!(await api('/api/auth')).ok)checkAuth();else pNote(r.d.error||'Gagal menyimpan.','err')};
+$('#pBody').onclick=async e=>{const d=e.target.dataset.d,u=e.target.dataset.e;
+if(u){pNote('Memuat…');const r=await api('/api/publikasi?id='+u);if(!r.ok){pNote('Gagal memuat artikel.','err');return}
+editId=r.d.id;$('#pT').value=r.d.t;$('#pK').value=r.d.k;$('#pB').value=r.d.b||'';$('#pAdd').textContent='Simpan perubahan';$('#pCancel').hidden=false;pNote('Mengubah: '+r.d.t);$('#pT').focus()}
+else if(d){if(String(editId)===d){pReset();pNote('')}await api('/api/publikasi?id='+d,{method:'DELETE'});loadPubs()}};
 $('#mBody').onclick=async e=>{const d=e.target.dataset.m;if(d){await api('/api/pesan?id='+d,{method:'DELETE'});loadMsgs()}};
 $('#cForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),m=$('#cMsgT');m.className='msg';m.textContent='Mengirim…';
 const r=await api('/api/contact',{method:'POST',body:f});

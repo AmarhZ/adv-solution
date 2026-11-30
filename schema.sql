@@ -29,3 +29,7 @@ SELECT * FROM (VALUES
  ('Lima alasan bisnis Anda butuh website','Artikel'),
  ('Jadwal layanan akhir tahun','Pengumuman')) v
 WHERE NOT EXISTS (SELECT 1 FROM publications);
+
+-- Kolom isi artikel (aman dijalankan ulang)
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS body text NOT NULL DEFAULT '';
+UPDATE publications SET body = E'ADV Solution dengan bangga memperkenalkan layanan pembuatan website untuk individu dan perusahaan.\n\n## Apa yang kami tawarkan\nWebsite portofolio, profil perusahaan, sistem fungsional, dan e-commerce.' WHERE body = '' AND title LIKE 'ADV Solution resmi%';

@@ -25,3 +25,11 @@ Struktur: `public/` (situs statis), `api/` (fungsi serverless Vercel), `lib/`, `
 Kata sandi di-hash bcrypt, sesi memakai cookie HttpOnly + Secure + SameSite=Strict (8 jam),
 batas 5 kali gagal login per 15 menit per IP, batas 5 pesan kontak per jam per IP, kolom jebakan bot,
 semua query berparameter, dan keluaran HTML di-escape.
+
+## Ubah publikasi
+Di admin > Publikasi, klik **Ubah** pada baris, edit judul/kategori di formulir, lalu **Simpan perubahan** (atau **Batal**).
+Endpoint: `PUT /api/publikasi?id=ID` (khusus admin).
+
+## Isi artikel dan halaman baca
+Jalankan ulang `schema.sql` di Neon (aman, hanya menambah kolom `body`). Di admin > Publikasi isi kolom artikel
+(paragraf dipisah baris kosong, `## ` untuk subjudul). Tiap publikasi punya alamat sendiri, misalnya `/#artikel-3`.
