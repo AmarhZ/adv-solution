@@ -33,3 +33,26 @@ Endpoint: `PUT /api/publikasi?id=ID` (khusus admin).
 ## Isi artikel dan halaman baca
 Jalankan ulang `schema.sql` di Neon (aman, hanya menambah kolom `body`). Di admin > Publikasi isi kolom artikel
 (paragraf dipisah baris kosong, `## ` untuk subjudul). Tiap publikasi punya alamat sendiri, misalnya `/#artikel-3`.
+
+## Gambar sampul
+Jalankan ulang `schema.sql` di Neon (menambah kolom `cover` dan `updated_at`). Di admin > Publikasi pilih gambar:
+browser mengecilkannya (maks. 1280 px, JPEG) lalu disimpan di database dan disajikan lewat `/api/sampul?id=ID`
+dengan cache panjang. Untuk ratusan artikel bergambar, pindahkan ke Vercel Blob.
+
+## Pencarian dan filter kategori
+Di halaman Publikasi ada kolom cari (judul + ringkasan, beberapa kata berarti semuanya harus cocok, kata yang cocok disorot)
+dan tombol kategori dengan jumlahnya. Penyaringan dilakukan di browser atas 100 publikasi terbaru, jadi tidak ada perubahan database.
+
+## Pagination
+Halaman Publikasi menampilkan 6 kartu per halaman (ubah konstanta `PS` di `public/index.html`), dengan tombol
+sebelumnya/berikutnya dan nomor halaman. Pencarian dan filter kategori selalu kembali ke halaman 1.
+
+## Informasi Publik dari admin
+Jalankan ulang `schema.sql` di Neon (membuat tabel `public_info` + 4 contoh). Di admin > Informasi Publik Anda bisa
+tambah/ubah/hapus entri, mengatur kategori, urutan (angka kecil tampil dulu), tautan dokumen (hanya http/https), dan saklar
+tampil/sembunyi. Halaman publik mengelompokkan entri per kategori. Endpoint: `/api/informasi`.
+
+## Layanan dari admin
+Jalankan ulang `schema.sql` di Neon (tabel `services` + 4 layanan awal). Di admin > Layanan: tambah/ubah/hapus layanan,
+pilih warna bintang, urutan, harga/catatan opsional, dan saklar tampil. Kartu di halaman Layanan punya tautan "Konsultasi"
+yang menuju formulir kontak. Endpoint: `/api/layanan`.

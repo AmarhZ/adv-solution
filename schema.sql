@@ -33,3 +33,45 @@ WHERE NOT EXISTS (SELECT 1 FROM publications);
 -- Kolom isi artikel (aman dijalankan ulang)
 ALTER TABLE publications ADD COLUMN IF NOT EXISTS body text NOT NULL DEFAULT '';
 UPDATE publications SET body = E'ADV Solution dengan bangga memperkenalkan layanan pembuatan website untuk individu dan perusahaan.\n\n## Apa yang kami tawarkan\nWebsite portofolio, profil perusahaan, sistem fungsional, dan e-commerce.' WHERE body = '' AND title LIKE 'ADV Solution resmi%';
+
+-- Gambar sampul (JPEG base64, sudah dikompres di browser) dan waktu ubah
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS cover text NOT NULL DEFAULT '';
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+-- Informasi Publik yang dikelola dari admin
+CREATE TABLE IF NOT EXISTS public_info (
+  id serial PRIMARY KEY,
+  title text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  category text NOT NULL DEFAULT 'Informasi Berkala',
+  url text NOT NULL DEFAULT '',
+  sort_order int NOT NULL DEFAULT 0,
+  published boolean NOT NULL DEFAULT true,
+  updated_at timestamptz DEFAULT now()
+);
+INSERT INTO public_info (title, description, category, sort_order)
+SELECT * FROM (VALUES
+ ('Laporan kegiatan perusahaan','Ringkasan kegiatan dan capaian layanan ADV Solution.','Informasi Berkala',1),
+ ('Pemberitahuan gangguan layanan','Informasi mendesak bila terjadi gangguan atau pemeliharaan sistem.','Informasi Serta Merta',2),
+ ('Profil dan legalitas perusahaan','Dokumen identitas, legalitas, dan struktur perusahaan.','Informasi Setiap Saat',3),
+ ('Kebijakan privasi','Cara kami mengumpulkan, menyimpan, dan melindungi data Anda.','Kebijakan',4)) v
+WHERE NOT EXISTS (SELECT 1 FROM public_info);
+
+-- Layanan yang dikelola dari admin
+CREATE TABLE IF NOT EXISTS services (
+  id serial PRIMARY KEY,
+  title text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  color text NOT NULL DEFAULT 'biru',
+  price_note text NOT NULL DEFAULT '',
+  sort_order int NOT NULL DEFAULT 0,
+  published boolean NOT NULL DEFAULT true,
+  updated_at timestamptz DEFAULT now()
+);
+INSERT INTO services (title, description, color, sort_order)
+SELECT * FROM (VALUES
+ ('Website portofolio','Tampilkan karya dan keahlian Anda dengan halaman yang memikat.','biru',1),
+ ('Website profil perusahaan','Wajah resmi perusahaan Anda: profil, layanan, dan kontak.','ungu',2),
+ ('Website fungsional perusahaan','Sistem internal seperti absensi, inventaris, dan pelaporan.','emas',3),
+ ('E-commerce','Toko online lengkap dengan katalog, keranjang, dan pembayaran.','hijau',4)) v
+WHERE NOT EXISTS (SELECT 1 FROM services);
