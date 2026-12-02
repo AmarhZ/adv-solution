@@ -11,16 +11,16 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#04050e}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.6 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:1rem/1.6 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 h1,h2,h3,.logo{font-family:Syne,Figtree,sans-serif;letter-spacing:-.02em}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:rgba(4,5,14,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(4,5,14,.8);z-index:11}
 .logo{font-weight:800;font-size:1.25rem;color:var(--tx);text-decoration:none;display:flex;gap:10px;align-items:center}
 .logo i{width:26px;height:26px;display:block}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;font-size:.95rem;transition:.2s}
-nav a:hover,nav a.on{color:var(--tx);background:rgba(143,194,255,.12)}
+#nav{display:flex;gap:4px;flex-wrap:wrap}
+#nav a{color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;font-size:.95rem;transition:.2s}
+#nav a:hover,#nav a.on{color:var(--tx);background:rgba(143,194,255,.12)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--altair);outline-offset:2px}
 main{position:relative;z-index:2}
 .page{display:none;padding:56px 5vw 90px;max-width:1180px;margin:auto}.page.on{display:block}
@@ -100,8 +100,8 @@ a.card:hover .cv img{transform:scale(1.06)}
 .cvp{width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .cvrow{flex-basis:100%;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:.9rem}
 @media(max-width:860px){.burger{display:block}header{flex-direction:row;align-items:center;flex-wrap:nowrap}
-nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:10px 5vw 18px;background:rgba(4,5,14,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-8px);transition:.3s}
-nav.open{visibility:visible;opacity:1;transform:none}nav a{padding:13px 16px;font-size:1.05rem}}
+#nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:10px 5vw 18px;background:rgba(4,5,14,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-8px);transition:.3s}
+#nav.open{visibility:visible;opacity:1;transform:none}#nav a{padding:13px 16px;font-size:1.05rem}}
 @media(max-width:600px){.cvh{aspect-ratio:16/9}.card{padding:22px}.btn{margin-bottom:10px}.tabs button{flex:1 1 auto}.hero{min-height:62vh}}
 @media(hover:none){.card:hover{border-color:var(--line)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -125,14 +125,78 @@ mark{background:rgba(255,201,120,.28);color:inherit;border-radius:4px;padding:0 
 .grp{font-size:1.15rem;margin:36px 0 14px;color:var(--vega)}#infoBox .grp:first-child{margin-top:0}
 a.more{text-decoration:none}
 .f2{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.f2 input[type=text],.f2 input[type=url]{flex:1;min-width:180px}
+#nav .dd{position:relative;display:flex;align-items:center}
+#nav .dd>a{padding-right:6px}
+.chev{background:none;border:0;color:var(--mut);cursor:pointer;padding:8px 10px 8px 2px;font-size:.78rem;border-radius:99px;transition:.25s}
+.dd:hover .chev,.dd.open .chev{color:var(--tx);transform:rotate(180deg)}
+#nav .dd.on>a{color:var(--tx);background:rgba(143,194,255,.12)}
+#nav .sm{position:absolute;top:100%;left:0;min-width:250px;padding:8px;display:flex;flex-direction:column;background:rgba(8,10,28,.97);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;z-index:20}
+#nav .dd:last-child .sm{left:auto;right:0}
+#nav .dd:hover .sm,#nav .dd:focus-within .sm,#nav .dd.open .sm{opacity:1;visibility:visible;transform:none}
+#nav .sm a{border-radius:10px;padding:10px 14px;white-space:nowrap}
+[id^="g-"],[id^="svc-"]{scroll-margin-top:96px}
+.crumb{max-width:1180px;margin:0 auto;padding:22px 5vw 0;position:relative;z-index:2;font-size:.9rem;color:var(--mut)}
+.crumb ol{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;padding:0}
+.crumb li+li::before{content:"›";margin-right:8px;opacity:.6}
+.crumb a{color:var(--vega);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb li[aria-current]{color:var(--tx)}
+.crumb:not([hidden])~.page{padding-top:clamp(18px,3vw,26px)}
+footer{text-align:left;padding:52px 5vw 28px}
+.ft{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:32px}
+footer h4{font:700 .95rem Syne,sans-serif;color:var(--tx);margin-bottom:10px}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--tx)}
+.ft a,.ft address span{display:block;padding:4px 0}.ft a.logo{display:flex;color:var(--tx);padding:0}
+.ft p{margin:12px 0 0;max-width:34ch}address{font-style:normal}
+.soc{display:flex;gap:8px;flex-wrap:wrap}.ft .soc a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.85rem}
+.ftmap{max-width:1180px;margin:34px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/5}.ftmap:empty{display:none}.ftmap iframe{width:100%;height:100%;border:0;display:block}
+.ftb{max-width:1180px;margin:30px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}
+.stl{display:flex;flex-direction:column;gap:6px;flex:1 1 280px;font-weight:500;font-size:.93rem}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}
+#nav{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto}
+#nav .dd{flex-wrap:wrap}#nav .dd>a{flex:1}.chev{width:44px;height:44px;font-size:1rem}
+#nav .sm{position:static;display:none;width:100%;min-width:0;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 8px 14px;backdrop-filter:none}
+#nav .dd.open .sm{display:flex}#nav .sm a{padding:10px 14px;font-size:.98rem}}
+@media(max-width:560px){.ft{grid-template-columns:1fr}.ftmap{aspect-ratio:4/3}}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.lang button{background:none;border:0;color:var(--mut);padding:6px 12px;border-radius:99px;cursor:pointer;font:600 .85rem Figtree,sans-serif}
+.lang button[aria-pressed=true]{background:rgba(255,201,120,.2);color:var(--tx)}
+@media(max-width:860px){.logo{order:1}.lang{order:2;margin-left:auto}.burger{order:3}}
+.lh{display:flex;gap:18px;align-items:center;margin:24px 0}.sdot{width:20px;height:20px;border-radius:50%;flex:none}.orb{width:54px;height:54px;border-radius:50%}
+.stt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin:22px 0}.stt .card{padding:18px}.stt small{color:var(--mut);display:block;margin-bottom:4px}.stt b{font:700 1.15rem Syne,sans-serif}
+.chk{list-style:none;padding:0;display:grid;gap:10px}.chk li{padding:12px 16px 12px 44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);position:relative}.chk li::before{content:"✦";position:absolute;left:16px;color:var(--altair)}
+.stp{list-style:none;padding:0;display:grid;gap:12px}.stp li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.stp b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,201,120,.18);color:var(--altair);font-family:Syne,sans-serif}
+.ldb{margin:22px 0 30px}.ldb.art{max-width:760px}.cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:30px}.cta .btn{margin:0}.pr{color:var(--tx)!important;font-weight:600;margin-top:8px}
+html[data-cm=mono]{filter:grayscale(1)}html[data-cm=neg]{filter:invert(1)}html[data-cm=sepia]{filter:sepia(.9)}html[data-cm=pucat]{filter:saturate(.3) brightness(1.08)}html[data-cm=sat]{filter:saturate(1.9)}
+html[data-cm=high]{--bg:#000;--tx:#fff;--mut:#f2f2f2;--line:#fff;--panel:#000;--vega:#7fd0ff;--altair:#ffd84a;--deneb:#e0c4ff}
+html[data-cm=high] .card,html[data-cm=high] .a11y{border-width:2px}html[data-cm=high] a{text-decoration:underline}
+html.a-ul a{text-decoration:underline!important;outline:2px dashed var(--altair);outline-offset:3px}
+html.a-mo *,html.a-mo *::before,html.a-mo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a-fn,html.a-fn *{font-family:Verdana,Arial,sans-serif!important}
+html.a-ls body{line-height:1.95;letter-spacing:.05em;word-spacing:.16em}
+html.a-hi img,html.a-hi iframe{opacity:0!important}
+.a11y-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(10,13,36,.92);color:var(--tx);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.2s}
+.a11y-btn:hover{border-color:var(--altair);transform:scale(1.06)}
+.a11y{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);z-index:60;width:min(350px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;padding:18px;border-radius:20px;background:rgba(8,10,28,.97);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(16px)}
+.a11y h5{font:600 .82rem Figtree,sans-serif;color:var(--mut);margin:16px 0 8px}.ah{display:flex;justify-content:space-between;align-items:center}.ah b{font:700 1.05rem Syne,sans-serif}
+.a11y button{font:500 .9rem Figtree,sans-serif;color:var(--tx);background:rgba(143,194,255,.08);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.a11y button[aria-pressed=true]{border-color:var(--altair);background:rgba(255,201,120,.16)}
+.ar{display:flex;align-items:center;gap:10px}.ar output{flex:1;text-align:center}.ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}.a11y .full{width:100%;margin-top:8px}
 </style></head><body>
 <canvas id="sky"></canvas>
 <header>
 <a class="logo" href="#beranda"><i><svg viewBox="0 0 26 26"><path d="M13 3 4 21h18z" fill="none" stroke="#8fc2ff" stroke-width="1.4"/><circle cx="13" cy="3" r="2.6" fill="#c9a8ff"/><circle cx="4" cy="21" r="2.6" fill="#8fc2ff"/><circle cx="22" cy="21" r="2.6" fill="#ffc978"/></svg></i>ADV Solution</a>
 <button class="burger" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
-<nav id="nav"><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#informasi">Informasi Publik</a><a href="#layanan">Layanan</a><a href="#publikasi">Publikasi</a></nav>
+<nav id="nav" aria-label="Menu utama">
+<a href="#beranda" data-m="beranda">Beranda</a>
+<div class="dd" data-m="profil"><a href="#profil">Profil</a><button class="chev" type="button" aria-expanded="false" aria-label="Buka submenu Profil">▾</button><div class="sm"><a href="#profil-perusahaan">Profil Perusahaan</a><a href="#profil-visi">Visi &amp; Misi</a><a href="#profil-struktur">Struktur Organisasi</a><a href="#profil-tupoksi">Tugas Pokok &amp; Fungsi</a></div></div>
+<div class="dd" data-m="informasi"><a href="#informasi">Informasi Publik</a><button class="chev" type="button" aria-expanded="false" aria-label="Buka submenu Informasi Publik">▾</button><div class="sm"><a href="#informasi">Semua Informasi</a><a href="#informasi-berkala">Informasi Berkala</a><a href="#informasi-sertamerta">Informasi Serta Merta</a><a href="#informasi-setiapsaat">Informasi Setiap Saat</a><a href="#informasi-kebijakan">Kebijakan</a><a href="#informasi-permohonan">Permohonan Informasi</a></div></div>
+<div class="dd" data-m="layanan"><a href="#layanan">Layanan</a><button class="chev" type="button" aria-expanded="false" aria-label="Buka submenu Layanan">▾</button><div class="sm" id="sm-layanan"><a href="#layanan">Semua layanan</a></div></div>
+<div class="dd" data-m="publikasi"><a href="#publikasi">Publikasi</a><button class="chev" type="button" aria-expanded="false" aria-label="Buka submenu Publikasi">▾</button><div class="sm"><a href="#publikasi-semua">Semua Publikasi</a><a href="#publikasi-berita">Berita</a><a href="#publikasi-artikel">Artikel</a><a href="#publikasi-pengumuman">Pengumuman</a></div></div>
+</nav>
+<div class="lang" role="group" aria-label="Bahasa"><button type="button" data-l="id" aria-pressed="true" lang="id">ID</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
 </header>
 <main>
+<nav class="crumb" id="crumb" aria-label="Breadcrumb" hidden></nav>
 <section class="page" id="p-beranda"><div class="hero">
 <h1><span>Altair</span><span>Deneb</span><span class="g">Vega.</span></h1>
 <p class="lead">ADV Solution membangun website yang menuntun bisnis Anda, seperti tiga bintang Segitiga Musim Panas menuntun para pelaut.</p>
@@ -159,11 +223,13 @@ a.more{text-decoration:none}
 
 <section class="page" id="p-informasi"><h2>Informasi Publik</h2><p class="sub">Dokumen dan keterangan yang dapat diakses siapa saja.</p>
 <div id="infoBox"><p class="sub">Memuat…</p></div>
-<div class="card" style="margin-top:40px"><h3>Permohonan informasi</h3><p>Butuh informasi yang belum tersedia di sini? Ajukan permohonan lewat formulir kami.</p><a class="btn" style="margin-top:16px" href="#beranda" onclick="setTimeout(()=>document.getElementById('kontak').scrollIntoView({behavior:'smooth'}),60)">Ajukan permohonan</a></div></section>
+<div class="card" id="g-permohonan" style="margin-top:40px"><h3>Permohonan informasi</h3><p>Butuh informasi yang belum tersedia di sini? Ajukan permohonan lewat formulir kami.</p><a class="btn" style="margin-top:16px" href="#beranda" onclick="setTimeout(()=>document.getElementById('kontak').scrollIntoView({behavior:'smooth'}),60)">Ajukan permohonan</a></div></section>
 
 <section class="page" id="p-layanan"><h2>Layanan</h2><p class="sub">Layanan utama untuk kebutuhan digital Anda.</p><div class="grid" id="svcBox"><p class="sub">Memuat…</p></div></section>
 
 <section class="page" id="p-publikasi"><h2>Publikasi</h2><p class="sub">Berita, artikel, dan pengumuman terbaru dari kami.</p><div class="bar"><div class="search"><input id="qS" type="search" placeholder="Cari judul atau isi…" aria-label="Cari publikasi" autocomplete="off"><button id="qX" type="button" aria-label="Hapus pencarian" hidden>×</button></div><div class="chips" id="cats" role="group" aria-label="Filter kategori"></div></div><p class="msg" id="rc" role="status" aria-live="polite"></p><div class="grid" id="pubGrid"></div><nav class="pager" id="pager" aria-label="Halaman publikasi" hidden></nav></section>
+
+<section class="page" id="p-ldetail"><div id="ld"><p class="sub">Memuat…</p></div></section>
 
 <section class="page" id="p-artikel"><div class="art" id="art"></div></section>
 
@@ -199,26 +265,76 @@ a.more{text-decoration:none}
 <input id="sO" type="number" min="0" max="9999" value="0" aria-label="Urutan tampil" title="Urutan tampil (angka kecil lebih dulu)" style="width:110px">
 <input id="sR" type="text" placeholder="Harga atau catatan (opsional), mis. Mulai dari Rp 1.500.000" maxlength="100" aria-label="Harga atau catatan">
 <textarea id="sD" placeholder="Deskripsi singkat layanan" maxlength="400" style="flex-basis:100%;min-height:90px"></textarea>
+<input id="sDu" type="text" placeholder="Estimasi pengerjaan (opsional), mis. 2–4 minggu" maxlength="60" aria-label="Estimasi pengerjaan">
+<textarea id="sB" placeholder="Deskripsi lengkap (paragraf dipisah baris kosong, ## untuk subjudul)" maxlength="5000" style="flex-basis:100%;min-height:110px"></textarea>
+<textarea id="sFt" placeholder="Fitur: satu fitur per baris (maks. 12)" maxlength="1500" style="flex:1 1 280px;min-height:110px"></textarea>
+<textarea id="sSt" placeholder="Alur kerja: satu tahap per baris (maks. 12)" maxlength="1500" style="flex:1 1 280px;min-height:110px"></textarea>
+<div class="cvrow"><label for="sI">Gambar sampul</label><input type="file" id="sI" accept="image/*"><img id="sIp" class="cvp" alt="Pratinjau sampul layanan" hidden><button type="button" class="mini" id="sIx" hidden>Hapus sampul</button><span>Dikecilkan otomatis.</span></div>
 <label style="display:flex;align-items:center;gap:10px"><span class="sw"><input type="checkbox" id="sPub" checked><s></s></span>Tampilkan di situs</label>
 <button class="btn" id="sSave" type="submit">Tambah</button><button class="btn o" id="sCancel" type="button" hidden>Batal</button></form>
 <div class="msg" id="sMsg" role="status" aria-live="polite"></div>
 <div class="wrap"><table><thead><tr><th>Urutan</th><th>Layanan</th><th>Harga</th><th>Tampil</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div><p id="sEmpty" class="sub" hidden style="margin:14px 0 0">Belum ada layanan.</p></div></div>
-<div class="sec" data-g="adm" data-s="set"><div class="card"><h3>Pengaturan umum</h3><div class="form" style="margin-top:14px"><input value="ADV Solution" aria-label="Nama situs"><input value="halo@advsolution.id" aria-label="Email"></div><button class="btn">Simpan perubahan</button></div></div>
+<div class="sec" data-g="adm" data-s="set"><div class="card"><h3>Pengaturan situs</h3><p class="sub" style="margin:6px 0 18px">Data ini tampil di footer: kontak, media sosial, dan peta lokasi. Kosongkan kolom yang tidak dipakai.</p><form class="f2" id="stF" novalidate></form><div class="msg" id="stMsg" role="status" aria-live="polite"></div></div></div>
 </div></div></div></section>
 </main>
-<footer>© 2026 ADV Solution – Altair Deneb Vega · <a href="#beranda" style="color:var(--vega)" onclick="setTimeout(()=>document.getElementById('kontak').scrollIntoView({behavior:'smooth'}),60)">Hubungi kami</a> · <a href="#admin" style="color:var(--vega)">Masuk admin</a></footer>
+<footer id="ft"><div class="ft">
+<div><a class="logo" href="#beranda"><i><svg viewBox="0 0 26 26"><path d="M13 3 4 21h18z" fill="none" stroke="#8fc2ff" stroke-width="1.4"/><circle cx="13" cy="3" r="2.6" fill="#c9a8ff"/><circle cx="4" cy="21" r="2.6" fill="#8fc2ff"/><circle cx="22" cy="21" r="2.6" fill="#ffc978"/></svg></i>ADV Solution</a>
+<p>Altair Deneb Vega. Mitra digital untuk website portofolio, profil perusahaan, sistem fungsional, dan e-commerce.</p>
+<div id="ftSocW" hidden><h4 style="margin-top:20px">Ikuti kami</h4><div class="soc" id="ftSoc"></div></div></div>
+<div><h4>Menu</h4><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#informasi">Informasi Publik</a><a href="#layanan">Layanan</a><a href="#publikasi">Publikasi</a></div>
+<div><h4>Tautan</h4><a href="#informasi-kebijakan">Kebijakan Privasi</a><a href="#informasi-permohonan">Permohonan Informasi</a><a href="#beranda" data-k="1">Hubungi Kami</a><a href="#admin">Masuk Admin</a></div>
+<div><h4>Kontak</h4><address id="ftKon"></address></div></div>
+<div class="ftmap" id="ftMap"></div>
+<div class="ftb">© <span id="yr"></span> ADV Solution – Altair Deneb Vega. Hak cipta dilindungi.</div></footer>
+<button class="a11y-btn" id="aBtn" type="button" aria-expanded="false" aria-controls="aPanel" aria-label="Aksesibilitas"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M4 8.5h16v2.2h-5.6v3.3l2.2 6.5h-2.3L12 15.7l-2.3 4.8H7.4l2.2-6.5v-3.3H4z"/></svg></button>
+<div class="a11y" id="aPanel" role="dialog" aria-label="Pengaturan aksesibilitas" hidden>
+<div class="ah"><b>Aksesibilitas</b><button type="button" id="aX" aria-label="Tutup">×</button></div>
+<h5>Ukuran teks</h5><div class="ar"><button type="button" data-fs="-10" aria-label="Perkecil teks">A−</button><output id="aFs">100%</output><button type="button" data-fs="10" aria-label="Perbesar teks">A+</button></div>
+<h5>Kontras &amp; warna</h5><div class="ag" id="aCm"><button type="button" data-cm="normal">Normal</button><button type="button" data-cm="high">Kontras tinggi</button><button type="button" data-cm="mono">Monokrom</button><button type="button" data-cm="neg">Negatif</button><button type="button" data-cm="sepia">Sepia</button><button type="button" data-cm="pucat">Pucat</button><button type="button" data-cm="sat">Saturasi tinggi</button></div>
+<h5>Fitur tambahan</h5><div class="ag" id="aTg"><button type="button" data-t="ul">Sorot tautan</button><button type="button" data-t="mo">Hentikan animasi</button><button type="button" data-t="fn">Font mudah dibaca</button><button type="button" data-t="ls">Jarak teks</button><button type="button" data-t="hi">Sembunyikan gambar</button></div>
+<button type="button" class="full" id="aSp" aria-pressed="false">Bacakan halaman</button>
+<button type="button" class="full" id="aRs">Atur ulang pengaturan</button></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const names=['beranda','profil','informasi','layanan','publikasi','admin'];
-function route(){let h=location.hash.slice(1);const art=/^artikel-(\d+)$/.exec(h);if(art)h='artikel';else if(!names.includes(h))h='beranda';
+let LANG=(()=>{try{return localStorage.getItem('adv-lang')==='en'?'en':'id'}catch{return'id'}})();
+const SUBL={profil:{perusahaan:'Profil Perusahaan',visi:'Visi & Misi',struktur:'Struktur Organisasi',tupoksi:'Tugas Pokok & Fungsi'},informasi:{berkala:'Informasi Berkala',sertamerta:'Informasi Serta Merta',setiapsaat:'Informasi Setiap Saat',kebijakan:'Kebijakan',permohonan:'Permohonan Informasi'},publikasi:{semua:'Semua Publikasi',berita:'Berita',artikel:'Artikel',pengumuman:'Pengumuman'}};
+const PL={beranda:'Beranda',profil:'Profil',informasi:'Informasi Publik',layanan:'Layanan',publikasi:'Publikasi',admin:'Panel Admin'};
+function crumb(items){const c=$('#crumb');c.hidden=!items.length;const ol=document.createElement('ol');
+items.forEach((x,i)=>{const li=document.createElement('li'),last=i===items.length-1;if(x.h&&!last){const a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.append(a)}else{li.textContent=x.t;if(last)li.setAttribute('aria-current','page')}ol.append(li)});c.replaceChildren(ol)}
+function route(){let h=location.hash.slice(1),sub='';const art=/^artikel-(\d+)$/.exec(h),ld=/^layanan-(\d+)$/.exec(h),m=/^(profil|informasi|layanan|publikasi)-([a-z0-9]+)$/.exec(h);
+if(art)h='artikel';else if(ld)h='ldetail';else if(m){h=m[1];sub=m[2]}else if(!names.includes(h))h='beranda';
+const base=h==='artikel'?'publikasi':h==='ldetail'?'layanan':h;
 $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
-$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(h==='artikel'?'publikasi':h)));window.page=h;if(art)setTimeout(()=>loadArt(art[1]),0);scrollTo({top:0,behavior:'instant'})}
+$$('#nav [data-m]').forEach(el=>el.classList.toggle('on',el.dataset.m===base));
+$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.chev').setAttribute('aria-expanded','false')});
+const it=[];if(h!=='beranda'){it.push({t:'Beranda',h:'#beranda'});
+if(h==='artikel')it.push({t:'Publikasi',h:'#publikasi'},{t:'Artikel'});
+else if(h==='ldetail')it.push({t:'Layanan',h:'#layanan'},{t:'Detail layanan'});
+else{it.push({t:PL[h],h:'#'+h});const l=SUBL[h]&&SUBL[h][sub];if(l)it.push({t:l})}}
+crumb(it);window.page=h;
+if(art)setTimeout(()=>loadArt(art[1]),0);
+if(ld)setTimeout(()=>loadSvcDetail(ld[1]),0);
+scrollTo({top:0,behavior:'instant'});
+if(sub)setTimeout(()=>goSub(h,sub),0)}
+function goSub(h,s){
+if(h==='profil'){const b=$('.tabs button[data-s="'+({perusahaan:'a',visi:'b',struktur:'c',tupoksi:'d'}[s]||'a')+'"]');if(b)b.click();return}
+if(h==='publikasi'){cat=s==='semua'?'Semua':s[0].toUpperCase()+s.slice(1);if(!CATS.includes(cat))cat='Semua';q='';$('#qS').value='';pg=1;rp(1);return}
+const id=h==='informasi'?'g-'+s:'';if(!id)return;
+let n=0;const t=setInterval(()=>{const el=document.getElementById(id);
+if(el||++n>20){clearInterval(t);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});
+if(el.animate)el.animate([{boxShadow:'0 0 0 2px #ffc978'},{boxShadow:'0 0 0 0 rgba(255,201,120,0)'}],{duration:1600});
+if(h==='layanan'){const t2=el.querySelector('h3');crumb([{t:'Beranda',h:'#beranda'},{t:'Layanan',h:'#layanan'},{t:t2?t2.textContent:'Detail layanan'}])}}},200)}
 addEventListener('hashchange',route);route();
 const bg=$('#bg'),nv=$('#nav'),sm=o=>{nv.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
 bg.onclick=()=>sm(!nv.classList.contains('open'));nv.onclick=e=>{if(e.target.closest('a'))sm(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')sm(false)});addEventListener('hashchange',()=>sm(false));
 function stag(g){[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)))}
 $$('.grid,.org,.stars3').forEach(stag);
+function closeDD(){$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.chev').setAttribute('aria-expanded','false')})}
+$$('.chev').forEach(b=>b.onclick=()=>{const d=b.closest('.dd'),o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD();const kk=e.target.closest('[data-k]');if(kk){const pre=kk.dataset.pre,ta=document.querySelector('#cForm [name=pesan]');if(pre&&ta&&!ta.value)ta.value=(LANG==='en'?'Hello, I am interested in the '+pre+' service. ':'Halo, saya tertarik dengan layanan '+pre+'. ');setTimeout(()=>{const k=document.getElementById('kontak');if(k)k.scrollIntoView({behavior:'smooth'})},60)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
 function tabs(box,sel,g){box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 $$('button',box).forEach(x=>x.classList.toggle('on',x===b));
 $$('.sec[data-g="'+g+'"]').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset[sel]))})}
@@ -230,7 +346,7 @@ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r
 c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
 const api=async(u,o={})=>{const r=await fetch(u,{credentials:'same-origin',...o,headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined});let d={};try{d=await r.json()}catch{}return{ok:r.ok,d}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fd=x=>new Date(x).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fd=x=>new Date(x).toLocaleDateString(LANG==='en'?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});
 let pubs=[],msgs=[];
 function rp(f){const L=fltr(),pgs=Math.max(1,Math.ceil(L.length/PS));if(pg>pgs)pg=pgs;const V=L.slice((pg-1)*PS,pg*PS);$('#pubGrid').innerHTML=L.length?V.map(p=>`<a class="card tilt pc" href="#artikel-${p.id}"><div class="cv${p.hc?'':' ph'}">${p.hc?`<img src="${cvUrl(p)}" loading="lazy" alt="">`:TRI}</div><div class="pb"><span class="tag">${esc(p.k)}</span><span class="date">${fd(p.d)}</span><h3 style="margin-top:12px">${hl(p.t)}</h3><p>${esc((p.x||'').replace(/^## /gm,'').replace(/\s+/g,' ').trim()||'Belum ada ringkasan.')}</p><span class="more">Baca selengkapnya →</span></div></a>`).join(''):(pubs.length?'<div><p class="sub">Tidak ada publikasi yang cocok dengan pencarian Anda.</p><button class="btn o" id="rst">Atur ulang filter</button></div>':'<p class="sub">Belum ada publikasi.</p>');stag($('#pubGrid'));$('#pubGrid').classList.toggle('nf',!!f);bar();
 $('#pBody').innerHTML=pubs.map(p=>`<tr><td>${esc(p.t)}</td><td><span class="tag">${esc(p.k)}</span></td><td style="white-space:nowrap"><button class="mini" style="color:var(--vega);margin-right:6px" data-e="${p.id}">Ubah</button><button class="mini" data-d="${p.id}">Hapus</button></td></tr>`).join('');$('#cPub').textContent=pubs.length}
@@ -267,7 +383,7 @@ $('#pubGrid').addEventListener('click',e=>{if(e.target.id==='rst'){q='';cat='Sem
 const TRI='<svg viewBox="0 0 26 26" width="46" height="46" aria-hidden="true"><path d="M13 3 4 21h18z" fill="none" stroke="#8fc2ff" stroke-opacity=".6" stroke-width="1"/><circle cx="13" cy="3" r="2" fill="#c9a8ff"/><circle cx="4" cy="21" r="2" fill="#8fc2ff"/><circle cx="22" cy="21" r="2" fill="#ffc978"/></svg>';
 const cvUrl=p=>`/api/sampul?id=${p.id}&v=${p.v}`;
 async function loadArt(id){const el=$('#art');el.innerHTML='<p class="sub">Memuat…</p>';const r=await api('/api/publikasi?id='+id);
-el.innerHTML='<a class="back" href="#publikasi">← Kembali ke publikasi</a>'+(r.ok?`<div style="margin-top:26px"><span class="tag">${esc(r.d.k)}</span><span class="date">${fd(r.d.d)}</span></div><h2>${esc(r.d.t)}</h2>${r.d.hc?`<div class="cvh"><img src="${cvUrl(r.d)}" alt=""></div>`:''}<div style="margin-top:22px">${r.d.b?rb(r.d.b):'<p>Isi artikel belum ditulis.</p>'}</div>`:`<h2 style="margin-top:26px">Artikel tidak ditemukan</h2>`)}
+el.innerHTML='<a class="back" href="#publikasi">← Kembali ke publikasi</a>'+(r.ok?`<div style="margin-top:26px"><span class="tag">${esc(r.d.k)}</span><span class="date">${fd(r.d.d)}</span></div><h2>${esc(r.d.t)}</h2>${r.d.hc?`<div class="cvh"><img src="${cvUrl(r.d)}" alt=""></div>`:''}<div style="margin-top:22px">${r.d.b?rb(r.d.b):'<p>Isi artikel belum ditulis.</p>'}</div>`:`<h2 style="margin-top:26px">Artikel tidak ditemukan</h2>`);if(r.ok&&window.page==='artikel')crumb([{t:'Beranda',h:'#beranda'},{t:'Publikasi',h:'#publikasi'},{t:r.d.t}])}
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,1280/i.naturalWidth,1280/i.naturalHeight),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>650000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>650000?no():ok(d)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 let editId=null,cov;
 function cvShow(src){$('#pCp').hidden=!src;if(src)$('#pCp').src=src;$('#pCx').hidden=!src}
@@ -286,11 +402,13 @@ $('#pBody').onclick=async e=>{const d=e.target.dataset.d,u=e.target.dataset.e;
 if(u){pNote('Memuat…');const r=await api('/api/publikasi?id='+u);if(!r.ok){pNote('Gagal memuat artikel.','err');return}
 editId=r.d.id;cov=undefined;$('#pC').value='';cvShow(r.d.hc?cvUrl(r.d):'');$('#pT').value=r.d.t;$('#pK').value=r.d.k;$('#pB').value=r.d.b||'';$('#pAdd').textContent='Simpan perubahan';$('#pCancel').hidden=false;pNote('Mengubah: '+r.d.t);$('#pT').focus()}
 else if(d){if(String(editId)===d){pReset();pNote('')}await api('/api/publikasi?id='+d,{method:'DELETE'});loadPubs()}};
+const GID={'Informasi Berkala':'berkala','Informasi Serta Merta':'sertamerta','Informasi Setiap Saat':'setiapsaat','Kebijakan':'kebijakan'};
+let INF=[];
 const ICAT=['Informasi Berkala','Informasi Serta Merta','Informasi Setiap Saat','Kebijakan'];
 let infs=[],iEdit=null;
 function iNote(t,c){const m=$('#iMsg');m.className='msg '+(c||'');m.textContent=t||''}
-function rinfo(items){const g={};items.forEach(i=>(g[i.k]=g[i.k]||[]).push(i));
-$('#infoBox').innerHTML=ICAT.filter(k=>g[k]).map(k=>`<h3 class="grp">${esc(k)}</h3><div class="grid">${g[k].map(i=>`<div class="card tilt"><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p>${i.u?`<a class="more" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">Buka dokumen →</a>`:''}<small class="date" style="display:block;margin:10px 0 0">Diperbarui ${fd(i.m)}</small></div>`).join('')}</div>`).join('')||'<p class="sub">Belum ada informasi yang dipublikasikan.</p>';
+function rinfo(items){INF=items;const g={};items.forEach(i=>(g[i.k]=g[i.k]||[]).push(i));
+$('#infoBox').innerHTML=ICAT.filter(k=>g[k]).map(k=>`<h3 class="grp" id="g-${GID[k]}">${esc(k)}</h3><div class="grid">${g[k].map(i=>`<div class="card tilt"><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p>${i.u?`<a class="more" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">Buka dokumen →</a>`:''}<small class="date" style="display:block;margin:10px 0 0">Diperbarui ${fd(i.m)}</small></div>`).join('')}</div>`).join('')||'<p class="sub">Belum ada informasi yang dipublikasikan.</p>';
 $$('#infoBox .grid').forEach(stag)}
 function ri(){$('#iBody').innerHTML=infs.map(i=>`<tr><td>${i.o}</td><td>${esc(i.t)}${i.u?' <small title="Ada tautan dokumen">🔗</small>':''}</td><td><span class="tag">${esc(i.k)}</span></td><td><label class="sw"><input type="checkbox" data-p="${i.id}" ${i.p?'checked':''} aria-label="Tampilkan ${esc(i.t)}"><s></s></label></td><td style="white-space:nowrap"><button class="mini" style="color:var(--vega);margin-right:6px" data-ie="${i.id}">Ubah</button><button class="mini" data-ix="${i.id}">Hapus</button></td></tr>`).join('');$('#iEmpty').hidden=infs.length>0}
 async function loadInfo(){const r=await api('/api/informasi');if(r.ok)rinfo(r.d.items);else $('#infoBox').innerHTML='<p class="sub">Informasi belum dapat dimuat.</p>'}
@@ -313,30 +431,123 @@ loadInfo();
 const COL={biru:'var(--vega)',ungu:'var(--deneb)',emas:'var(--altair)',hijau:'#7cf0c2'};
 let svcs=[],sEdit=null;
 function sNote(t,c){const m=$('#sMsg');m.className='msg '+(c||'');m.textContent=t||''}
-function rsvc(items){$('#svcBox').innerHTML=items.length?items.map(s=>{const c=COL[s.c]||COL.biru;return `<div class="card tilt"><div class="dot" style="background:${c};box-shadow:0 0 18px ${c}"></div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.r?`<p style="margin-top:10px;color:var(--tx);font-weight:600">${esc(s.r)}</p>`:''}<a class="more" href="#beranda" data-k="1">Konsultasi →</a></div>`}).join(''):'<p class="sub">Belum ada layanan yang ditampilkan.</p>';stag($('#svcBox'))}
+const svUrl=x=>`/api/sampul?t=layanan&id=${x.id}&v=${x.v}`;
+const lines=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+let SV=[],SVD=null,svTab='r';
+function rsvc(items){SV=items;$('#svcBox').innerHTML=items.length?items.map(s=>{const c=COL[s.c]||COL.biru;return `<a class="card tilt pc" href="#layanan-${s.id}" id="svc-${s.id}"><div class="cv${s.hc?'':' ph'}">${s.hc?`<img src="${svUrl(s)}" loading="lazy" alt="">`:`<span class="orb" style="background:${c};box-shadow:0 0 44px ${c}"></span>`}</div><div class="pb"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.r?`<p class="pr">${esc(s.r)}</p>`:''}<span class="more">Lihat detail →</span></div></a>`}).join(''):'<p class="sub">Belum ada layanan yang ditampilkan.</p>';
+stag($('#svcBox'));$('#sm-layanan').innerHTML='<a href="#layanan">Semua layanan</a>'+items.map(s=>`<a href="#layanan-${s.id}">${esc(s.t)}</a>`).join('');
+if(window.page==='ldetail'&&SVD)rdetail()}
+async function loadSvcDetail(id){const el=$('#ld');el.innerHTML='<p class="sub">Memuat…</p>';SVD=null;const r=await api('/api/layanan?id='+id);
+if(!r.ok){el.innerHTML='<a class="back" href="#layanan">← Kembali ke layanan</a><h2 style="margin-top:26px">Layanan tidak ditemukan</h2>';return}
+SVD=r.d;svTab='r';rdetail();if(window.page==='ldetail')crumb([{t:'Beranda',h:'#beranda'},{t:'Layanan',h:'#layanan'},{t:SVD.t}])}
+function rdetail(){const d=SVD,el=$('#ld'),c=COL[d.c]||COL.biru,F=lines(d.f),S=lines(d.st);
+const stats=[['Harga',d.r],['Estimasi pengerjaan',d.du],['Fitur',F.length?F.length+' fitur':''],['Tahapan',S.length?S.length+' tahap':'']].filter(x=>x[1]);
+const tabs=[['r','Ringkasan',d.b],['f','Fitur',F.length],['a','Alur Kerja',S.length]].filter(x=>x[2]);
+if(!tabs.some(x=>x[0]===svTab))svTab=tabs[0]?tabs[0][0]:'';
+const body=svTab==='r'?rb(d.b):svTab==='f'?`<ul class="chk">${F.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:svTab==='a'?`<ol class="stp">${S.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol>`:'';
+const oth=SV.filter(x=>String(x.id)!==String(d.id));
+el.innerHTML=`<a class="back" href="#layanan">← Kembali ke layanan</a><div class="lh"><span class="sdot" style="background:${c};box-shadow:0 0 28px ${c}"></span><div><h2>${esc(d.t)}</h2><p class="sub" style="margin:0">${esc(d.d)}</p></div></div>${d.hc?`<div class="cvh"><img src="${svUrl(d)}" alt=""></div>`:''}${stats.length?`<div class="stt">${stats.map(x=>`<div class="card"><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('')}</div>`:''}${tabs.length?`<div class="chips" id="ldT" role="group" aria-label="Detail layanan">${tabs.map(x=>`<button type="button" class="${x[0]===svTab?'on':''}" aria-pressed="${x[0]===svTab}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="ldb art">${body}</div>`:''}<div class="card cta"><div><h3>Tertarik dengan layanan ini?</h3><p>Ceritakan kebutuhan Anda, kami balas lewat email.</p></div><a class="btn" href="#beranda" data-k="1" data-pre="${esc(d.t)}">Konsultasikan</a></div>${oth.length?`<h3 class="grp">Layanan lainnya</h3><div class="grid">${oth.map(x=>`<a class="card tilt" href="#layanan-${x.id}"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></a>`).join('')}</div>`:''}`;
+stag($('#ld .grid')||document.createElement('div'))}
+$('#ld').onclick=e=>{const b=e.target.closest('[data-v]');if(b){svTab=b.dataset.v;rdetail();const n=$('#ldT [data-v="'+svTab+'"]');if(n)n.focus()}};
 $('#svcBox').addEventListener('click',e=>{if(e.target.closest('[data-k]'))setTimeout(()=>$('#kontak').scrollIntoView({behavior:'smooth'}),60)});
 function rs(){$('#sBody').innerHTML=svcs.map(i=>`<tr><td>${i.o}</td><td>${esc(i.t)}</td><td>${esc(i.r||'–')}</td><td><label class="sw"><input type="checkbox" data-sp="${i.id}" ${i.p?'checked':''} aria-label="Tampilkan ${esc(i.t)}"><s></s></label></td><td style="white-space:nowrap"><button class="mini" style="color:var(--vega);margin-right:6px" data-se="${i.id}">Ubah</button><button class="mini" data-sx="${i.id}">Hapus</button></td></tr>`).join('');$('#sEmpty').hidden=svcs.length>0}
 async function loadSvc(){const r=await api('/api/layanan');if(r.ok)rsvc(r.d.items);else $('#svcBox').innerHTML='<p class="sub">Layanan belum dapat dimuat.</p>'}
 async function loadSvcAdmin(){const r=await api('/api/layanan?all=1');if(r.ok){svcs=r.d.items;rs()}}
-function sReset(){sEdit=null;$('#sF').reset();$('#sO').value=0;$('#sPub').checked=true;$('#sSave').textContent='Tambah';$('#sCancel').hidden=true}
+let scov;
+function svShow(src){$('#sIp').hidden=!src;if(src)$('#sIp').src=src;$('#sIx').hidden=!src}
+function sReset(){sEdit=null;scov=undefined;$('#sF').reset();$('#sO').value=0;$('#sPub').checked=true;$('#sI').value='';svShow('');$('#sSave').textContent='Tambah';$('#sCancel').hidden=true}
+$('#sI').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){sNote('File harus berupa gambar.','err');e.target.value='';return}
+try{scov=await shrink(f);svShow(scov);sNote('Gambar siap, klik simpan untuk mengunggah.')}catch{sNote('Gambar tidak dapat dibaca atau terlalu besar.','err');e.target.value=''}};
+$('#sIx').onclick=()=>{scov='';$('#sI').value='';svShow('')};
 $('#sCancel').onclick=()=>{sReset();sNote('')};
-$('#sF').onsubmit=async e=>{e.preventDefault();const body={t:$('#sT').value.trim(),c:$('#sC').value,d:$('#sD').value.trim(),r:$('#sR').value.trim(),o:Number($('#sO').value)||0,p:$('#sPub').checked};
+$('#sF').onsubmit=async e=>{e.preventDefault();const body={t:$('#sT').value.trim(),c:$('#sC').value,d:$('#sD').value.trim(),r:$('#sR').value.trim(),o:Number($('#sO').value)||0,p:$('#sPub').checked,du:$('#sDu').value.trim(),b:$('#sB').value,f:$('#sFt').value,st:$('#sSt').value,i:scov};
 if(body.t.length<3){sNote('Nama layanan minimal 3 karakter.','err');return}
 const r=sEdit?await api('/api/layanan?id='+sEdit,{method:'PUT',body}):await api('/api/layanan',{method:'POST',body});
 if(r.ok){sNote(sEdit?'Perubahan tersimpan.':'Layanan ditambahkan.','ok');sReset();loadSvcAdmin();loadSvc()}
 else if(!(await api('/api/auth')).ok)checkAuth();else sNote(r.d.error||'Gagal menyimpan.','err')};
 $('#sBody').onclick=async e=>{const t=e.target,u=t.dataset.se,d=t.dataset.sx;
-if(u){const i=svcs.find(x=>String(x.id)===u);if(!i)return;sEdit=i.id;$('#sT').value=i.t;$('#sC').value=i.c;$('#sD').value=i.d;$('#sR').value=i.r;$('#sO').value=i.o;$('#sPub').checked=i.p;$('#sSave').textContent='Simpan perubahan';$('#sCancel').hidden=false;sNote('Mengubah: '+i.t);$('#sT').focus()}
+if(u){const i=svcs.find(x=>String(x.id)===u);if(!i)return;sEdit=i.id;$('#sT').value=i.t;$('#sC').value=i.c;$('#sD').value=i.d;$('#sR').value=i.r;$('#sO').value=i.o;$('#sPub').checked=i.p;$('#sDu').value=i.du||'';$('#sB').value=i.b||'';$('#sFt').value=i.f||'';$('#sSt').value=i.st||'';
+scov=undefined;$('#sI').value='';svShow(i.hc?svUrl(i):'');$('#sSave').textContent='Simpan perubahan';$('#sCancel').hidden=false;sNote('Mengubah: '+i.t);$('#sT').focus()}
 else if(d){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Yakin?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Hapus'}},3000);return}
 if(String(sEdit)===d){sReset();sNote('')}await api('/api/layanan?id='+d,{method:'DELETE'});loadSvcAdmin();loadSvc()}};
 $('#sBody').onchange=async e=>{const id=e.target.dataset.sp;if(!id)return;const i=svcs.find(x=>String(x.id)===id);if(!i)return;
-const r=await api('/api/layanan?id='+id,{method:'PUT',body:{t:i.t,c:i.c,d:i.d,r:i.r,o:i.o,p:e.target.checked}});
+const r=await api('/api/layanan?id='+id,{method:'PUT',body:{t:i.t,c:i.c,d:i.d,r:i.r,o:i.o,p:e.target.checked,du:i.du,b:i.b,f:i.f,st:i.st}});
 if(r.ok){loadSvcAdmin();loadSvc()}else{e.target.checked=!e.target.checked;sNote(r.d.error||'Gagal mengubah status.','err')}};
 loadSvc();
+const STF=[['alamat','Alamat','text'],['email','Email','email'],['telepon','Telepon / WhatsApp','text'],['jam','Jam layanan','text'],['peta','Peta lokasi (tempel tautan embed Google Maps)','text'],['instagram','Instagram (URL)','url'],['facebook','Facebook (URL)','url'],['x','X / Twitter (URL)','url'],['youtube','YouTube (URL)','url'],['linkedin','LinkedIn (URL)','url'],['tiktok','TikTok (URL)','url']];
+$('#stF').innerHTML=STF.map(([k,l,t])=>`<label class="stl"><span>${l}</span><input id="st_${k}" type="${t==='email'?'email':t==='url'?'url':'text'}" maxlength="700"></label>`).join('')+'<div style="flex-basis:100%"><button class="btn" type="submit">Simpan pengaturan</button></div>';
+const SOCL={instagram:'Instagram',facebook:'Facebook',x:'X',youtube:'YouTube',linkedin:'LinkedIn',tiktok:'TikTok'};
+let ST={};
+function stNote(t,c){const m=$('#stMsg');m.className='msg '+(c||'');m.textContent=t||''}
+function rft(){const s=ST;$('#yr').textContent=new Date().getFullYear();
+const soc=Object.keys(SOCL).filter(k=>s[k]);$('#ftSocW').hidden=!soc.length;
+$('#ftSoc').innerHTML=soc.map(k=>`<a href="${esc(s[k])}" target="_blank" rel="noopener noreferrer">${SOCL[k]}</a>`).join('');
+const k=[];if(s.alamat)k.push(`<span>${esc(s.alamat)}</span>`);if(s.email)k.push(`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
+if(s.telepon)k.push(`<a href="tel:${esc(s.telepon.replace(/[^+\d]/g,''))}">${esc(s.telepon)}</a>`);if(s.jam)k.push(`<span>${esc(s.jam)}</span>`);
+$('#ftKon').innerHTML=k.length?k.join(''):'<span>Kirim pesan lewat <a href="#beranda" data-k="1" style="display:inline;padding:0;text-decoration:underline">formulir kami</a>.</span>';
+$('#ftMap').innerHTML=s.peta?`<iframe src="${esc(s.peta)}" title="Lokasi ADV Solution" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`:''}
+async function loadSt(){const r=await api('/api/pengaturan');if(r.ok){ST=r.d;STF.forEach(([k])=>{$('#st_'+k).value=ST[k]||''})}rft()}
+$('#stF').onsubmit=async e=>{e.preventDefault();const body={};STF.forEach(([k])=>body[k]=$('#st_'+k).value.trim());
+const r=await api('/api/pengaturan',{method:'PUT',body});
+if(r.ok){stNote('Pengaturan tersimpan.','ok');loadSt()}else if(!(await api('/api/auth')).ok)checkAuth();else stNote(r.d.error||'Gagal menyimpan.','err')};
+loadSt();
 $('#mBody').onclick=async e=>{const d=e.target.dataset.m;if(d){await api('/api/pesan?id='+d,{method:'DELETE'});loadMsgs()}};
 $('#cForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),m=$('#cMsgT');m.className='msg';m.textContent='Mengirim…';
 const r=await api('/api/contact',{method:'POST',body:f});
 if(r.ok){e.target.reset();m.className='msg ok';m.textContent='Terima kasih, pesan Anda sudah terkirim.'}else{m.className='msg err';m.textContent=r.d.error||'Pesan gagal terkirim. Coba lagi.'}};
+/* ===== aksesibilitas ===== */
+const AD={fs:100,cm:'normal',ul:0,mo:0,fn:0,ls:0,hi:0};let A={...AD};
+try{Object.assign(A,JSON.parse(localStorage.getItem('adv-a11y')||'{}'))}catch{}
+A.fs=Math.min(150,Math.max(80,Number(A.fs)||100));if(!['normal','high','mono','neg','sepia','pucat','sat'].includes(A.cm))A.cm='normal';
+function applyA(){const h=document.documentElement;h.style.fontSize=A.fs+'%';if(A.cm==='normal')h.removeAttribute('data-cm');else h.dataset.cm=A.cm;
+[['ul','a-ul'],['mo','a-mo'],['fn','a-fn'],['ls','a-ls'],['hi','a-hi']].forEach(([k,c])=>h.classList.toggle(c,!!A[k]));window.noMotion=!!A.mo;
+$('#aFs').textContent=A.fs+'%';$$('#aCm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===A.cm));$$('#aTg button').forEach(b=>b.setAttribute('aria-pressed',!!A[b.dataset.t]));
+try{localStorage.setItem('adv-a11y',JSON.stringify(A))}catch{}}
+const aP=$('#aPanel'),aB=$('#aBtn');
+function aOpen(o){aP.hidden=!o;aB.setAttribute('aria-expanded',o);if(o)aP.querySelector('button').focus()}
+aB.onclick=()=>aOpen(aP.hidden);$('#aX').onclick=()=>{aOpen(false);aB.focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!aP.hidden){aOpen(false);aB.focus()}});
+document.addEventListener('click',e=>{if(!aP.hidden&&!e.target.closest('#aPanel,#aBtn'))aOpen(false)});
+let spk=false;
+function stopSp(){if('speechSynthesis' in window)speechSynthesis.cancel();spk=false;$('#aSp').setAttribute('aria-pressed','false')}
+function speak(){if(!('speechSynthesis' in window))return;if(spk){stopSp();return}
+const el=$('.page.on'),txt=(el?el.innerText:'').replace(/\s+/g,' ').slice(0,4000);if(!txt)return;
+const u=new SpeechSynthesisUtterance(txt);u.lang=LANG==='en'?'en-US':'id-ID';u.onend=stopSp;speechSynthesis.cancel();speechSynthesis.speak(u);spk=true;$('#aSp').setAttribute('aria-pressed','true')}
+if(!('speechSynthesis' in window))$('#aSp').hidden=true;
+addEventListener('hashchange',stopSp);
+aP.onclick=e=>{const b=e.target.closest('button');if(!b||b.id==='aX')return;
+if(b.dataset.fs)A.fs=Math.min(150,Math.max(80,A.fs+Number(b.dataset.fs)));
+else if(b.dataset.cm)A.cm=b.dataset.cm;
+else if(b.dataset.t)A[b.dataset.t]=A[b.dataset.t]?0:1;
+else if(b.id==='aRs'){A={...AD};stopSp()}
+else if(b.id==='aSp'){speak();return}
+else return;applyA()};
+applyA();
+/* ===== bahasa ID/EN ===== */
+const EN={"Beranda": "Home", "Profil": "Profile", "Informasi Publik": "Public Information", "Layanan": "Services", "Publikasi": "Publications", "Profil Perusahaan": "Company Profile", "Visi & Misi": "Vision & Mission", "Struktur Organisasi": "Organization Structure", "Tugas Pokok & Fungsi": "Duties & Functions", "Semua Informasi": "All Information", "Informasi Berkala": "Periodic Information", "Informasi Serta Merta": "Immediate Information", "Informasi Setiap Saat": "Always-Available Information", "Kebijakan": "Policies", "Permohonan Informasi": "Information Request", "Semua layanan": "All services", "Semua Publikasi": "All Publications", "Berita": "News", "Artikel": "Articles", "Pengumuman": "Announcements", "Menu": "Menu", "Menu utama": "Main menu", "Breadcrumb": "Breadcrumb", "Bahasa": "Language", "Aksesibilitas": "Accessibility", "Buka submenu Profil": "Open Profile submenu", "ADV Solution membangun website yang menuntun bisnis Anda, seperti tiga bintang Segitiga Musim Panas menuntun para pelaut.": "ADV Solution builds websites that guide your business, just as the three stars of the Summer Triangle guide sailors.", "Lihat layanan": "View services", "Kenali kami": "About us", "Ketangkasan. Kami bergerak cepat dari ide sampai website tayang.": "Agility. We move fast from idea to a live website.", "Ketahanan. Sistem yang kuat, aman, dan siap tumbuh bersama Anda.": "Resilience. Strong, secure systems ready to grow with you.", "Kejernihan. Desain yang terang, jelas, dan mudah dipahami pengunjung.": "Clarity. Bright, clear designs that visitors understand easily.", "Hubungi kami": "Contact us", "Ceritakan kebutuhan website Anda. Kami balas lewat email.": "Tell us what you need. We will reply by email.", "Nama": "Name", "Email": "Email", "Pesan": "Message", "Kirim pesan": "Send message", "Mengirim…": "Sending…", "Terima kasih, pesan Anda sudah terkirim.": "Thank you, your message has been sent.", "Pesan gagal terkirim. Coba lagi.": "Message could not be sent. Please try again.", "Periksa kembali isian Anda. Pesan minimal 10 karakter.": "Please check your entries. The message must be at least 10 characters.", "Terlalu banyak pesan. Coba lagi nanti.": "Too many messages. Please try again later.", "Siapa kami dan bagaimana kami bekerja.": "Who we are and how we work.", "Profil perusahaan": "Company profile", "Visi dan misi": "Vision and mission", "Struktur organisasi": "Organization structure", "Tugas pokok dan fungsi": "Duties and functions", "Tentang ADV Solution": "About ADV Solution", "ADV adalah singkatan dari Altair, Deneb, dan Vega, tiga bintang terang yang membentuk Segitiga Musim Panas. Kami adalah penyedia solusi website untuk individu, usaha kecil, hingga perusahaan yang ingin tampil profesional di dunia digital. [Isi dengan sejarah dan data perusahaan Anda.]": "ADV stands for Altair, Deneb, and Vega, the three bright stars that form the Summer Triangle. We provide website solutions for individuals, small businesses, and companies that want to look professional in the digital world. [Fill in your company history and data.]", "Visi": "Vision", "Misi": "Mission", "Menjadi mitra digital yang paling dipercaya dalam membawa bisnis Indonesia bersinar di dunia maya.": "To be the most trusted digital partner in helping Indonesian businesses shine online.", "Membuat website yang cepat, indah, dan mudah dikelola.": "Build websites that are fast, beautiful, and easy to manage.", "Memberi layanan yang jujur dan transparan.": "Provide honest and transparent service.", "Terus belajar dan berinovasi.": "Keep learning and innovating.", "Direktur Utama": "Chief Executive Officer", "Manajer Teknologi": "Technology Manager", "Manajer Desain": "Design Manager", "Manajer Layanan": "Service Manager", "Tim Pengembang": "Development Team", "Tim Kreatif": "Creative Team", "Tim Dukungan": "Support Team", "[Nama]": "[Name]", "Teknologi": "Technology", "Desain": "Design", "Membangun, memelihara, dan mengamankan seluruh sistem website klien.": "Build, maintain, and secure all of our clients' website systems.", "Merancang tampilan dan pengalaman pengguna yang sesuai identitas klien.": "Design looks and user experiences that match each client's identity.", "Menangani konsultasi, penawaran, dan dukungan purna jual.": "Handle consultation, quotations, and after-sales support.", "Dokumen dan keterangan yang dapat diakses siapa saja.": "Documents and information open to everyone.", "Memuat…": "Loading…", "Permohonan informasi": "Information request", "Butuh informasi yang belum tersedia di sini? Ajukan permohonan lewat formulir kami.": "Need information that isn't available here? Submit a request through our form.", "Ajukan permohonan": "Submit a request", "Buka dokumen →": "Open document →", "Belum ada informasi yang dipublikasikan.": "No information has been published yet.", "Informasi belum dapat dimuat.": "Information could not be loaded.", "Layanan utama untuk kebutuhan digital Anda.": "Our main services for your digital needs.", "Lihat detail →": "View details →", "Layanan belum dapat dimuat.": "Services could not be loaded.", "Belum ada layanan yang ditampilkan.": "No services to show yet.", "← Kembali ke layanan": "← Back to services", "Layanan tidak ditemukan": "Service not found", "Detail layanan": "Service details", "Harga": "Price", "Estimasi pengerjaan": "Estimated time", "Fitur": "Features", "Tahapan": "Stages", "Ringkasan": "Overview", "Alur Kerja": "Workflow", "Tertarik dengan layanan ini?": "Interested in this service?", "Ceritakan kebutuhan Anda, kami balas lewat email.": "Tell us what you need and we will reply by email.", "Konsultasikan": "Get in touch", "Layanan lainnya": "Other services", "Berita, artikel, dan pengumuman terbaru dari kami.": "The latest news, articles, and announcements from us.", "Cari judul atau isi…": "Search titles or content…", "Cari publikasi": "Search publications", "Hapus pencarian": "Clear search", "Filter kategori": "Category filter", "Halaman publikasi": "Publication pages", "Semua": "All", "Baca selengkapnya →": "Read more →", "Belum ada ringkasan.": "No summary yet.", "Belum ada publikasi.": "No publications yet.", "Tidak ada publikasi yang cocok dengan pencarian Anda.": "No publications match your search.", "Atur ulang filter": "Reset filters", "Halaman sebelumnya": "Previous page", "Halaman berikutnya": "Next page", "← Kembali ke publikasi": "← Back to publications", "Isi artikel belum ditulis.": "This article has no content yet.", "Artikel tidak ditemukan": "Article not found", "Altair Deneb Vega. Mitra digital untuk website portofolio, profil perusahaan, sistem fungsional, dan e-commerce.": "Altair Deneb Vega. Your digital partner for portfolio websites, company profiles, functional systems, and e-commerce.", "Ikuti kami": "Follow us", "Tautan": "Links", "Kebijakan Privasi": "Privacy Policy", "Hubungi Kami": "Contact Us", "Masuk Admin": "Admin Login", "Kontak": "Contact", "ADV Solution – Altair Deneb Vega. Hak cipta dilindungi.": "ADV Solution – Altair Deneb Vega. All rights reserved.", "Kirim pesan lewat": "Send a message through our", "formulir kami": "contact form", "Pengaturan aksesibilitas": "Accessibility settings", "Tutup": "Close", "Ukuran teks": "Text size", "Perkecil teks": "Decrease text size", "Perbesar teks": "Increase text size", "Kontras & warna": "Contrast & colors", "Normal": "Normal", "Kontras tinggi": "High contrast", "Monokrom": "Monochrome", "Negatif": "Negative", "Sepia": "Sepia", "Pucat": "Muted", "Saturasi tinggi": "High saturation", "Fitur tambahan": "Extra features", "Sorot tautan": "Highlight links", "Hentikan animasi": "Stop animations", "Font mudah dibaca": "Readable font", "Jarak teks": "Text spacing", "Sembunyikan gambar": "Hide images", "Bacakan halaman": "Read page aloud", "Atur ulang pengaturan": "Reset settings"};
+const RX=[[/^(\d+) dari (\d+) publikasi(?: · menampilkan (.+))?$/,(a,b,c)=>`${a} of ${b} publications`+(c?` · showing ${c}`:'')],
+[/^(\d+) publikasi(?: · menampilkan (.+))?$/,(a,c)=>`${a} publications`+(c?` · showing ${c}`:'')],
+[/^Diperbarui (.+)$/,d=>'Updated '+d],[/^Halaman (\d+)$/,n=>'Page '+n],[/^(\d+) fitur$/,n=>n+' features'],[/^(\d+) tahap$/,n=>n+' steps'],
+[/^Buka submenu (.+)$/,n=>'Open submenu '+(EN[n]||n)]];
+const TO=new WeakMap(),AO=new WeakMap();
+function tr(s){if(LANG!=='en')return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),k=m[2].replace(/\s+/g,' ');if(!k)return s;
+let v=EN[k];if(v===undefined)for(const [re,f] of RX){const x=re.exec(k);if(x){v=f(...x.slice(1));break}}
+return v===undefined?s:m[1]+v+m[3]}
+const skip=n=>{const p=n.nodeType===1?n:n.parentElement;return !p||p.closest('script,style,textarea,#p-admin,[data-notr]')};
+function procText(n){if(skip(n))return;if(!TO.has(n))TO.set(n,n.nodeValue);const v=LANG==='en'?tr(TO.get(n)):TO.get(n);if(n.nodeValue!==v)n.nodeValue=v}
+function procAttr(el){if(skip(el))return;['placeholder','aria-label','title'].forEach(a=>{if(!el.hasAttribute(a))return;let m=AO.get(el);if(!m){m={};AO.set(el,m)}
+if(!(a in m))m[a]=el.getAttribute(a);const v=LANG==='en'?tr(m[a]):m[a];if(el.getAttribute(a)!==v)el.setAttribute(a,v)})}
+function proc(root){if(root.nodeType===3){procText(root);return}if(root.nodeType!==1||skip(root))return;
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())procText(n);
+procAttr(root);root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(procAttr)}
+new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>m.addedNodes.forEach(proc))}).observe(document.body,{childList:true,subtree:true});
+function setLang(l){LANG=l;try{localStorage.setItem('adv-lang',l)}catch{}document.documentElement.lang=l;
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+if(pubs.length)rp(1);if(INF.length)rinfo(INF);if(SV.length)rsvc(SV);rft();if(SVD&&window.page==='ldetail')rdetail();
+proc(document.body);document.title=l==='en'?'ADV Solution – Altair Deneb Vega':'ADV Solution – Altair Deneb Vega';if(spk)stopSp()}
+$('.lang').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)};
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));document.documentElement.lang=LANG;
+if(LANG==='en')proc(document.body);
 /* ===== langit 3D ===== */
 const cv=$('#sky'),cx=cv.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,innerWidth<760?1.5:2);
 function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
@@ -348,7 +559,7 @@ addEventListener('mousemove',e=>{ty=(e.clientX/W-.5)*.7;tp=(e.clientY/H-.5)*.4})
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){ty=e.gamma/90*.5;tp=(e.beta-45)/90*.3}});
 function P(x,y,z,f){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
 let a=x*cy+z*sy,b=-x*sy+z*cy,c=y*cp-b*sp,d=y*sp+b*cp,k=f/(f+d+700);return{x:a*k,y:c*k,k:k,d:d}}
-function draw(t){t*=.001;yaw+=(ty+Math.sin(t*.15)*.25-yaw)*.03;pit+=(tp-pit)*.03;
+function draw(t){t=window.noMotion?0:t*.001;yaw+=((window.noMotion?0:ty)+Math.sin(t*.15)*.25-yaw)*.03;pit+=((window.noMotion?0:tp)-pit)*.03;
 cx.fillStyle='#04050e';cx.fillRect(0,0,W,H);
 const g=cx.createRadialGradient(W*.7,H*.4,0,W*.7,H*.4,W*.6);g.addColorStop(0,'rgba(90,70,190,.18)');g.addColorStop(.6,'rgba(30,50,120,.08)');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.fillRect(0,0,W,H);
 const hero=window.page==='beranda',al=hero?1:.35,sc=Math.min(W,H)/620*(hero?1:.7),ox=hero&&W>860?W*.68:W*.5,oy=hero&&W<=860?H*.72:H*.48;

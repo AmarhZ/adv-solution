@@ -56,3 +56,22 @@ tampil/sembunyi. Halaman publik mengelompokkan entri per kategori. Endpoint: `/a
 Jalankan ulang `schema.sql` di Neon (tabel `services` + 4 layanan awal). Di admin > Layanan: tambah/ubah/hapus layanan,
 pilih warna bintang, urutan, harga/catatan opsional, dan saklar tampil. Kartu di halaman Layanan punya tautan "Konsultasi"
 yang menuju formulir kontak. Endpoint: `/api/layanan`.
+
+## Menu bertingkat, breadcrumb, footer
+Jalankan ulang `schema.sql` (tabel `site_settings`). Menu utama punya submenu (hover/fokus di desktop, akordeon di ponsel).
+Alamat khusus: `/#profil-visi`, `/#publikasi-berita`, `/#informasi-berkala`, `/#layanan-ID`, dst. Submenu Layanan
+mengikuti data layanan dari database. Breadcrumb tampil di semua halaman selain Beranda. Footer (kontak, media sosial,
+peta Google Maps) diisi dari admin > Pengaturan; bagian yang kosong otomatis disembunyikan. Endpoint: `/api/pengaturan`.
+
+## Detail layanan
+Jalankan ulang `schema.sql` (kolom baru `body`, `features`, `steps`, `duration`, `cover` pada `services` + isi contoh untuk 4 layanan).
+Tiap layanan punya halaman sendiri: `/#layanan-ID`, berisi gambar sampul, deretan angka ringkas (harga, estimasi, jumlah fitur, jumlah tahap),
+tab Ringkasan / Fitur / Alur Kerja, tombol Konsultasikan (mengisi otomatis formulir kontak), dan daftar layanan lainnya.
+Dikelola dari admin > Layanan. Gambar sampul layanan: `/api/sampul?t=layanan&id=ID`.
+
+## Aksesibilitas dan bahasa ID/EN
+Tombol bundar di kanan bawah membuka panel: ukuran teks 80–150%, mode warna (normal, kontras tinggi, monokrom, negatif, sepia,
+pucat, saturasi tinggi), sorot tautan, hentikan animasi (termasuk latar 3D), font mudah dibaca, jarak teks, sembunyikan gambar,
+dan pembaca suara (Web Speech API bawaan browser). Pilihan tersimpan di browser pengunjung.
+Tombol ID/EN di header menerjemahkan seluruh teks antarmuka publik (kamus `EN` di `public/index.html`).
+Isi dari database (judul artikel, layanan, informasi) tetap dalam bahasa yang Anda tulis. Panel admin hanya berbahasa Indonesia.

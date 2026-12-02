@@ -75,3 +75,20 @@ SELECT * FROM (VALUES
  ('Website fungsional perusahaan','Sistem internal seperti absensi, inventaris, dan pelaporan.','emas',3),
  ('E-commerce','Toko online lengkap dengan katalog, keranjang, dan pembayaran.','hijau',4)) v
 WHERE NOT EXISTS (SELECT 1 FROM services);
+
+-- Pengaturan situs (kontak, media sosial, peta) untuk footer
+CREATE TABLE IF NOT EXISTS site_settings (
+  key text PRIMARY KEY,
+  value text NOT NULL DEFAULT ''
+);
+
+-- Detail layanan: deskripsi lengkap, fitur, alur kerja, estimasi, gambar sampul
+ALTER TABLE services ADD COLUMN IF NOT EXISTS body text NOT NULL DEFAULT '';
+ALTER TABLE services ADD COLUMN IF NOT EXISTS features text NOT NULL DEFAULT '';
+ALTER TABLE services ADD COLUMN IF NOT EXISTS steps text NOT NULL DEFAULT '';
+ALTER TABLE services ADD COLUMN IF NOT EXISTS duration text NOT NULL DEFAULT '';
+ALTER TABLE services ADD COLUMN IF NOT EXISTS cover text NOT NULL DEFAULT '';
+UPDATE services SET duration='1–2 minggu', body=E'Halaman pribadi yang menampilkan karya, pengalaman, dan keahlian Anda secara rapi.\n\n## Cocok untuk\nFreelancer, kreator, fotografer, desainer, dan profesional yang ingin tampil meyakinkan.', features=E'Galeri karya yang responsif\nHalaman tentang dan kontak\nTampilan nyaman di ponsel\nOptimasi dasar mesin pencari', steps=E'Konsultasi dan pengumpulan materi\nDesain tampilan\nPengembangan dan uji coba\nTayang dan serah terima' WHERE title='Website portofolio' AND features='';
+UPDATE services SET duration='2–4 minggu', body=E'Wajah resmi perusahaan Anda di internet: profil, layanan, tim, berita, dan kontak.\n\n## Cocok untuk\nUsaha kecil hingga perusahaan yang ingin tampil profesional dan dipercaya.', features=E'Halaman profil, layanan, dan tim\nPengelolaan berita dari admin\nFormulir kontak\nPeta lokasi dan media sosial', steps=E'Konsultasi kebutuhan\nPerancangan struktur dan desain\nPengembangan dan pengisian konten\nUji coba, tayang, dan pelatihan admin' WHERE title='Website profil perusahaan' AND features='';
+UPDATE services SET duration='4–8 minggu', body=E'Sistem berbasis web untuk mengurus pekerjaan internal perusahaan agar lebih rapi dan terukur.\n\n## Contoh\nAbsensi, inventaris, pengajuan cuti, dan pelaporan.', features=E'Login dan hak akses per peran\nDasbor dan laporan\nUnggah dan ekspor data\nRiwayat aktivitas pengguna', steps=E'Analisis alur kerja\nPerancangan sistem dan basis data\nPengembangan bertahap\nUji coba pengguna dan peluncuran' WHERE title='Website fungsional perusahaan' AND features='';
+UPDATE services SET duration='4–8 minggu', body=E'Toko online lengkap untuk menjual produk Anda kapan saja.\n\n## Cocok untuk\nUMKM dan merek yang ingin menjual langsung kepada pelanggan.', features=E'Katalog produk dan kategori\nKeranjang dan checkout\nIntegrasi pembayaran dan ongkos kirim\nPengelolaan pesanan dari admin', steps=E'Konsultasi produk dan alur penjualan\nDesain toko\nPengembangan dan integrasi pembayaran\nUji transaksi dan peluncuran' WHERE title='E-commerce' AND features='';
