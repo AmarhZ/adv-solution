@@ -1,77 +1,43 @@
-# ADV Solution – Login admin, formulir kontak, Neon, Vercel
+# ADV Solution (Next.js 16 + TypeScript)
 
-Struktur: `public/` (situs statis), `api/` (fungsi serverless Vercel), `lib/`, `schema.sql`, `scripts/`.
+Website perusahaan ADV Solution (Altair Deneb Vega): latar 3D Segitiga Musim Panas, dua bahasa (ID/EN), panel admin,
+penyimpanan di Neon Postgres, siap deploy ke Vercel.
 
-## 1. Neon (database)
-1. Buat proyek di https://neon.tech, salin *connection string* (pooled) ke `.env.local` sebagai `DATABASE_URL`.
-2. Buka **SQL Editor** di Neon, tempel isi `schema.sql`, lalu jalankan.
-3. Isi `JWT_SECRET` di `.env.local` (`openssl rand -hex 32`).
+## Teknologi
+Next.js 16 (App Router, Server Components, Server Actions, `proxy.ts`) · React 19 · TypeScript (strict) · Zod 4 · Neon serverless · jose (JWT) · bcryptjs.
 
-## 2. Buat akun admin
-    npm install
-    npm run admin -- email@anda.com "kata-sandi-panjang-anda"
+## Struktur
+    app/(site)/[locale]/…   halaman publik (id/en): beranda, profil, informasi, layanan, publikasi
+    app/(admin)/admin/      panel admin (login + dasbor)
+    app/actions/            Server Actions: contact, auth, admin (CRUD)
+    app/api/sampul/         gambar sampul (cache panjang)
+    components/site|admin/  komponen UI (Sky 3D, Header, A11yPanel, EntityManager, …)
+    lib/                    db, auth, queries, validators (zod), i18n (kamus ID/EN), fonts
+    types/                  tipe data bersama
+    proxy.ts                mengarahkan / → /id atau /en (cookie NEXT_LOCALE)
+    schema.sql              seluruh skema + data awal
 
-## 3. Coba lokal (opsional)
-    npm i -g vercel && vercel dev
+## Mulai
+1. Buat proyek di https://neon.tech, jalankan isi `schema.sql` di SQL Editor (aman diulang).
+2. `cp .env.example .env.local`, isi `DATABASE_URL` (Neon) dan `JWT_SECRET` (`openssl rand -hex 32`).
+3. `npm install`
+4. Buat admin: `npm run admin -- email@anda.com "kata-sandi-panjang"`
+5. `npm run dev` lalu buka http://localhost:3000 (panel admin di `/admin`).
 
-## 4. Deploy ke Vercel
-1. Unggah folder ini ke repositori GitHub (`.env.local` tidak ikut karena ada di `.gitignore`).
-2. Di https://vercel.com/new impor repositorinya. Framework: **Other** (biarkan bawaan).
-3. Di **Settings > Environment Variables** isi `DATABASE_URL` dan `JWT_SECRET`
-   (atau pasang integrasi Neon di Vercel Marketplace agar `DATABASE_URL` terisi otomatis).
-4. Klik **Deploy**. Buka `https://domain-anda/#admin` untuk masuk.
+## Deploy ke Vercel
+Unggah ke GitHub → impor di vercel.com/new (framework terdeteksi otomatis: Next.js) → isi `DATABASE_URL` dan `JWT_SECRET`
+di Environment Variables (atau pasang integrasi Neon) → Deploy. Opsional: `NEXT_PUBLIC_SITE_URL=https://domain-anda` untuk sitemap/OG.
 
-## Keamanan yang sudah ada
-Kata sandi di-hash bcrypt, sesi memakai cookie HttpOnly + Secure + SameSite=Strict (8 jam),
-batas 5 kali gagal login per 15 menit per IP, batas 5 pesan kontak per jam per IP, kolom jebakan bot,
-semua query berparameter, dan keluaran HTML di-escape.
+## Perubahan dari versi HTML + API sebelumnya
+- Alamat kini berupa jalur asli, bukan hash: `/id/profil/visi`, `/en/layanan/3?tab=fitur`, `/id/publikasi/5`, `/id/publikasi?k=Berita&q=web&page=2`.
+- Halaman dirender di server (SEO, judul/deskripsi per halaman, `sitemap.xml`, `robots.txt`). Pencarian, filter, dan pagination
+  Publikasi berjalan di SQL (mencari di seluruh isi artikel, tanpa batas 100 data).
+- Bahasa memakai kamus bertipe (`lib/i18n/dictionaries.ts`), bukan penerjemahan DOM. Isi database memakai kolom `*_en` bila ada.
+- Semua perubahan admin memakai Server Actions + validasi Zod; sesi di cookie HttpOnly (8 jam), batas login 5×/15 menit, batas pesan kontak 5×/jam.
+- Panel admin memakai satu komponen `EntityManager` untuk Publikasi, Informasi Publik, dan Layanan.
 
-## Ubah publikasi
-Di admin > Publikasi, klik **Ubah** pada baris, edit judul/kategori di formulir, lalu **Simpan perubahan** (atau **Batal**).
-Endpoint: `PUT /api/publikasi?id=ID` (khusus admin).
-
-## Isi artikel dan halaman baca
-Jalankan ulang `schema.sql` di Neon (aman, hanya menambah kolom `body`). Di admin > Publikasi isi kolom artikel
-(paragraf dipisah baris kosong, `## ` untuk subjudul). Tiap publikasi punya alamat sendiri, misalnya `/#artikel-3`.
-
-## Gambar sampul
-Jalankan ulang `schema.sql` di Neon (menambah kolom `cover` dan `updated_at`). Di admin > Publikasi pilih gambar:
-browser mengecilkannya (maks. 1280 px, JPEG) lalu disimpan di database dan disajikan lewat `/api/sampul?id=ID`
-dengan cache panjang. Untuk ratusan artikel bergambar, pindahkan ke Vercel Blob.
-
-## Pencarian dan filter kategori
-Di halaman Publikasi ada kolom cari (judul + ringkasan, beberapa kata berarti semuanya harus cocok, kata yang cocok disorot)
-dan tombol kategori dengan jumlahnya. Penyaringan dilakukan di browser atas 100 publikasi terbaru, jadi tidak ada perubahan database.
-
-## Pagination
-Halaman Publikasi menampilkan 6 kartu per halaman (ubah konstanta `PS` di `public/index.html`), dengan tombol
-sebelumnya/berikutnya dan nomor halaman. Pencarian dan filter kategori selalu kembali ke halaman 1.
-
-## Informasi Publik dari admin
-Jalankan ulang `schema.sql` di Neon (membuat tabel `public_info` + 4 contoh). Di admin > Informasi Publik Anda bisa
-tambah/ubah/hapus entri, mengatur kategori, urutan (angka kecil tampil dulu), tautan dokumen (hanya http/https), dan saklar
-tampil/sembunyi. Halaman publik mengelompokkan entri per kategori. Endpoint: `/api/informasi`.
-
-## Layanan dari admin
-Jalankan ulang `schema.sql` di Neon (tabel `services` + 4 layanan awal). Di admin > Layanan: tambah/ubah/hapus layanan,
-pilih warna bintang, urutan, harga/catatan opsional, dan saklar tampil. Kartu di halaman Layanan punya tautan "Konsultasi"
-yang menuju formulir kontak. Endpoint: `/api/layanan`.
-
-## Menu bertingkat, breadcrumb, footer
-Jalankan ulang `schema.sql` (tabel `site_settings`). Menu utama punya submenu (hover/fokus di desktop, akordeon di ponsel).
-Alamat khusus: `/#profil-visi`, `/#publikasi-berita`, `/#informasi-berkala`, `/#layanan-ID`, dst. Submenu Layanan
-mengikuti data layanan dari database. Breadcrumb tampil di semua halaman selain Beranda. Footer (kontak, media sosial,
-peta Google Maps) diisi dari admin > Pengaturan; bagian yang kosong otomatis disembunyikan. Endpoint: `/api/pengaturan`.
-
-## Detail layanan
-Jalankan ulang `schema.sql` (kolom baru `body`, `features`, `steps`, `duration`, `cover` pada `services` + isi contoh untuk 4 layanan).
-Tiap layanan punya halaman sendiri: `/#layanan-ID`, berisi gambar sampul, deretan angka ringkas (harga, estimasi, jumlah fitur, jumlah tahap),
-tab Ringkasan / Fitur / Alur Kerja, tombol Konsultasikan (mengisi otomatis formulir kontak), dan daftar layanan lainnya.
-Dikelola dari admin > Layanan. Gambar sampul layanan: `/api/sampul?t=layanan&id=ID`.
-
-## Aksesibilitas dan bahasa ID/EN
-Tombol bundar di kanan bawah membuka panel: ukuran teks 80–150%, mode warna (normal, kontras tinggi, monokrom, negatif, sepia,
-pucat, saturasi tinggi), sorot tautan, hentikan animasi (termasuk latar 3D), font mudah dibaca, jarak teks, sembunyikan gambar,
-dan pembaca suara (Web Speech API bawaan browser). Pilihan tersimpan di browser pengunjung.
-Tombol ID/EN di header menerjemahkan seluruh teks antarmuka publik (kamus `EN` di `public/index.html`).
-Isi dari database (judul artikel, layanan, informasi) tetap dalam bahasa yang Anda tulis. Panel admin hanya berbahasa Indonesia.
+## Catatan
+- Halaman yang membaca database dirender dinamis (`force-dynamic`), jadi `next build` tidak butuh koneksi database.
+- Font Syne dan Figtree dimuat dengan `next/font/google` (diunduh saat build; butuh internet).
+- Gambar sampul disimpan sebagai JPEG base64 di database (dikecilkan di browser). Untuk ratusan gambar, pindahkan ke Vercel Blob.
+- Ganti teks placeholder `[Nama]` dan `[Isi dengan sejarah…]` di `lib/i18n/dictionaries.ts`.
