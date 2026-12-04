@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
 
 interface Star { x: number; y: number; z: number; r: number; t: number; c: string }
 interface Anchor { n: string; s: string; x: number; y: number; z: number; c: string; r: number }
@@ -12,29 +11,27 @@ const ANCHORS: Anchor[] = [
   { n: 'Altair', s: 'Aquila', x: 40, y: 240, z: 110, c: '255,201,120', r: 8 },
 ];
 
-/** Latar langit 3D: bintang berkedalaman + Segitiga Musim Panas (Altair, Deneb, Vega). */
-export default function Sky({ homePath }: { homePath: string }) {
+/** Panel langit 3D: bintang berkedalaman + Segitiga Musim Panas, bergerak mengikuti kursor/kemiringan ponsel. */
+export default function Sky() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const pathname = usePathname();
-  const hero = useRef(false);
-  hero.current = pathname === homePath;
 
   useEffect(() => {
     const canvas = ref.current;
+    const box = canvas?.parentElement;
     const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    if (!canvas || !box || !ctx) return;
 
-    let W = 0, H = 0, D = 1, yaw = 0, pit = 0, ty = 0, tp = 0, raf = 0;
-    const small = () => innerWidth < 760;
+    let W = 0, H = 0, yaw = 0, pit = 0, ty = 0, tp = 0, raf = 0, visible = true;
     const resize = () => {
-      W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, small() ? 1.5 : 2);
+      const D = Math.min(devicePixelRatio || 1, 2);
+      W = box.clientWidth; H = box.clientHeight;
       canvas.width = W * D; canvas.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
     };
     resize();
 
     const rnd = Math.random;
-    const stars: Star[] = Array.from({ length: small() ? 320 : 700 }, () => ({
-      x: (rnd() - 0.5) * 2400, y: (rnd() - 0.5) * 1600, z: (rnd() - 0.5) * 2000, r: rnd() * 1.4 + 0.3, t: rnd() * 6,
+    const stars: Star[] = Array.from({ length: W < 420 ? 220 : 380 }, () => ({
+      x: (rnd() - 0.5) * 1800, y: (rnd() - 0.5) * 1300, z: (rnd() - 0.5) * 1800, r: rnd() * 1.3 + 0.4, t: rnd() * 6,
       c: rnd() < 0.15 ? '255,201,120' : rnd() < 0.3 ? '143,194,255' : '233,238,255',
     }));
 
@@ -44,71 +41,57 @@ export default function Sky({ homePath }: { homePath: string }) {
       const k = 900 / (900 + d + 700);
       return { x: a * k, y: c * k, k };
     };
-
     const motionOff = () => document.documentElement.classList.contains('a-mo') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const draw = (ms: number) => {
+      raf = requestAnimationFrame(draw);
+      if (!visible) return;
       const still = motionOff();
       const t = still ? 0 : ms * 0.001;
       yaw += ((still ? 0 : ty) + Math.sin(t * 0.15) * 0.25 - yaw) * 0.03;
       pit += ((still ? 0 : tp) - pit) * 0.03;
-      ctx.fillStyle = '#04050e'; ctx.fillRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W * 0.7, H * 0.4, 0, W * 0.7, H * 0.4, W * 0.6);
-      g.addColorStop(0, 'rgba(90,70,190,.18)'); g.addColorStop(0.6, 'rgba(30,50,120,.08)'); g.addColorStop(1, 'transparent');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      const isHero = hero.current;
-      const alpha = isHero ? 1 : 0.35;
-      const scale = (Math.min(W, H) / 620) * (isHero ? 1 : 0.7);
-      const ox = isHero && W > 860 ? W * 0.68 : W * 0.5;
-      const oy = isHero && W <= 860 ? H * 0.72 : H * 0.48;
+      ctx.clearRect(0, 0, W, H);
 
       for (const s of stars) {
         const p = project(s.x, s.y, s.z);
         if (p.k <= 0) continue;
-        ctx.globalAlpha = Math.min(1, p.k * 1.1) * (0.6 + 0.4 * Math.sin(t * 2 + s.t)) * (isHero ? 1 : 0.7);
+        ctx.globalAlpha = Math.min(1, p.k * 1.1) * (0.5 + 0.5 * Math.sin(t * 2 + s.t));
         ctx.fillStyle = `rgb(${s.c})`;
-        ctx.beginPath(); ctx.arc(W / 2 + p.x, H / 2 + p.y, s.r * p.k * 1.6, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(W / 2 + p.x * 0.8, H / 2 + p.y * 0.8, s.r * p.k * 1.6, 0, 7); ctx.fill();
       }
 
-      const q = ANCHORS.map((o) => { const p = project(o.x * scale, o.y * scale, o.z * scale); return { o, x: ox + p.x, y: oy + p.y, k: p.k }; });
-      ctx.globalAlpha = alpha;
+      const scale = Math.min(W, H) / 560;
+      const q = ANCHORS.map((o) => { const p = project(o.x * scale, o.y * scale, o.z * scale); return { o, x: W / 2 + p.x, y: H / 2 + p.y, k: p.k }; });
+      ctx.globalAlpha = 1;
       for (let i = 0; i < 3; i++) {
         const a = q[i], b = q[(i + 1) % 3];
         const l = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-        l.addColorStop(0, `rgba(${a.o.c},.7)`); l.addColorStop(1, `rgba(${b.o.c},.7)`);
+        l.addColorStop(0, `rgba(${a.o.c},.75)`); l.addColorStop(1, `rgba(${b.o.c},.75)`);
         ctx.strokeStyle = l; ctx.lineWidth = 1.4; ctx.setLineDash([6, 8]); ctx.lineDashOffset = -t * 12;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       ctx.setLineDash([]);
+      const fs = Math.max(12, Math.min(16, W / 34));
       for (const s of q) {
-        const r = s.o.r * s.k * (1 + 0.12 * Math.sin(t * 2 + s.x));
+        const r = s.o.r * s.k * (1 + 0.12 * Math.sin(t * 2 + s.x)) * Math.max(0.8, scale);
         const gl = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * 7);
         gl.addColorStop(0, `rgba(${s.o.c},.9)`); gl.addColorStop(0.25, `rgba(${s.o.c},.25)`); gl.addColorStop(1, `rgba(${s.o.c},0)`);
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(s.x, s.y, r * 7, 0, 7); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, r * 0.55, 0, 7); ctx.fill();
-        if (isHero) {
-          ctx.fillStyle = `rgb(${s.o.c})`; ctx.font = '600 15px system-ui, sans-serif'; ctx.fillText(s.o.n, s.x + r * 2.2, s.y - r * 1.2);
-          ctx.fillStyle = 'rgba(233,238,255,.55)'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText(s.o.s, s.x + r * 2.2, s.y + 6);
-        }
+        ctx.fillStyle = `rgb(${s.o.c})`; ctx.font = `600 ${fs}px system-ui, sans-serif`; ctx.fillText(s.o.n, s.x + r * 2.2, s.y - r * 1.2);
+        ctx.fillStyle = 'rgba(233,238,255,.6)'; ctx.font = `${fs - 3}px system-ui, sans-serif`; ctx.fillText(s.o.s, s.x + r * 2.2, s.y + fs * 0.5);
       }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(draw);
     };
 
-    const onMove = (e: MouseEvent) => { ty = (e.clientX / W - 0.5) * 0.7; tp = (e.clientY / H - 0.5) * 0.4; };
+    const onMove = (e: MouseEvent) => { ty = (e.clientX / innerWidth - 0.5) * 0.7; tp = (e.clientY / innerHeight - 0.5) * 0.4; };
     const onTilt = (e: DeviceOrientationEvent) => { if (e.gamma != null) { ty = (e.gamma / 90) * 0.5; tp = (((e.beta ?? 45) - 45) / 90) * 0.3; } };
-    addEventListener('mousemove', onMove);
-    addEventListener('deviceorientation', onTilt);
-    addEventListener('resize', resize);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    const ro = new ResizeObserver(resize);
+    io.observe(box); ro.observe(box);
+    addEventListener('mousemove', onMove); addEventListener('deviceorientation', onTilt);
     raf = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(raf);
-      removeEventListener('mousemove', onMove);
-      removeEventListener('deviceorientation', onTilt);
-      removeEventListener('resize', resize);
-    };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener('mousemove', onMove); removeEventListener('deviceorientation', onTilt); };
   }, []);
 
-  return <canvas ref={ref} id="sky" aria-hidden="true" />;
+  return <canvas ref={ref} aria-hidden="true" />;
 }

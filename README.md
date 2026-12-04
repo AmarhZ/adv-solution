@@ -36,6 +36,21 @@ di Environment Variables (atau pasang integrasi Neon) → Deploy. Opsional: `NEX
 - Semua perubahan admin memakai Server Actions + validasi Zod; sesi di cookie HttpOnly (8 jam), batas login 5×/15 menit, batas pesan kontak 5×/jam.
 - Panel admin memakai satu komponen `EntityManager` untuk Publikasi, Informasi Publik, dan Layanan.
 
+## Tema (putih) dan animasi
+- Warna dominan putih (`--bg:#fff`), teks tinta `#10163a`, aksen bintang: Vega `#2f6fe0`, Deneb `#7a4ee0`, Altair `#ffb347`. Semua variabel ada di awal `app/globals.css`.
+- Panel langit malam di hero memuat latar 3D (komponen `components/site/Sky.tsx`) dengan Segitiga Musim Panas yang mengikuti kursor; berhenti saat tidak terlihat.
+- Animasi: orb pastel melayang (`.orbs`), elemen muncul bertahap (`.up`, nth-child), kartu terangkat, sampul berkilau, gradasi bergerak pada kata "Vega.".
+  Semuanya mati bila pengunjung memilih "kurangi gerakan" atau menyalakan "Hentikan animasi" di panel aksesibilitas.
+- Responsif: menu hamburger ≤ 860 px, hero dan kolom bertumpuk, tabel admin bisa digeser. Mode "Kontras tinggi" tetap hitam-putih penuh.
+
+## Navbar responsif
+Komponen `components/site/Header.tsx` (gaya di akhir `app/globals.css`):
+- **Desktop (> 1000 px):** menu dengan panel besar (mega panel) penuh lebar yang terbuka saat disorot, difokus, atau diklik ▾. Isinya penjelasan singkat + kartu tautan. Header mengecil dan berbayang saat digulir.
+- **Ikon cari:** membuka lapisan pencarian layar penuh. Formulir GET ke `/{bahasa}/publikasi?q=…` (berfungsi juga tanpa JavaScript).
+- **Pemilih bahasa:** tombol ID/EN membuka daftar (Bahasa Indonesia, English); pilihan tersimpan di cookie.
+- **Ponsel/tablet (≤ 1000 px):** hamburger membuka laci geser dari kanan dengan overlay, pencarian, menu akordeon (satu bagian terbuka), dan pilihan bahasa di bawah.
+  Laci mengunci scroll halaman, menjebak fokus papan ketik, menutup dengan Esc/klik overlay/pindah halaman, lalu mengembalikan fokus ke tombol hamburger.
+
 ## Catatan
 - Halaman yang membaca database dirender dinamis (`force-dynamic`), jadi `next build` tidak butuh koneksi database.
 - Font Syne dan Figtree dimuat dengan `next/font/google` (diunduh saat build; butuh internet).

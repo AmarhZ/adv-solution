@@ -2,7 +2,11 @@ import type { Locale } from '@/types';
 
 const id = {
   meta: { title: 'ADV Solution – Altair Deneb Vega', description: 'Mitra digital untuk website portofolio, profil perusahaan, sistem fungsional, dan e-commerce.' },
-  nav: { skip: 'Lewati ke konten', main: 'Menu utama', openSub: 'Buka submenu {name}', lang: 'Bahasa', home: 'Beranda', profil: 'Profil', informasi: 'Informasi Publik', layanan: 'Layanan', publikasi: 'Publikasi', breadcrumb: 'Breadcrumb', menu: 'Menu' },
+  nav: { skip: 'Lewati ke konten', main: 'Menu utama', openSub: 'Buka submenu {name}', lang: 'Bahasa', home: 'Beranda', profil: 'Profil', informasi: 'Informasi Publik', layanan: 'Layanan', publikasi: 'Publikasi', breadcrumb: 'Breadcrumb', menu: 'Menu',
+    search: 'Cari', searchTitle: 'Temukan publikasi, artikel, atau informasi lainnya', searchPh: 'Ketik kata kunci…', searchBtn: 'CARI', close: 'Tutup', openMenu: 'Buka menu', closeMenu: 'Tutup menu', langLabel: 'Pilih bahasa', viewAll: 'Lihat semua', learnMore: 'Pelajari lebih lanjut',
+    langNames: { id: 'Bahasa Indonesia', en: 'English' },
+    intro: { profil: 'Kenali ADV Solution: siapa kami, arah kami, dan cara kami bekerja.', informasi: 'Dokumen dan keterangan publik yang dapat diakses siapa saja.', layanan: 'Solusi website untuk kebutuhan digital Anda.', publikasi: 'Berita, artikel, dan pengumuman terbaru dari kami.' } as Record<string, string>,
+  },
   sub: {
     profil: { perusahaan: 'Profil Perusahaan', visi: 'Visi & Misi', struktur: 'Struktur Organisasi', tupoksi: 'Tugas Pokok & Fungsi' },
     informasi: { semua: 'Semua Informasi', berkala: 'Informasi Berkala', sertamerta: 'Informasi Serta Merta', setiapsaat: 'Informasi Setiap Saat', kebijakan: 'Kebijakan', permohonan: 'Permohonan Informasi' },
@@ -67,7 +71,11 @@ export type Dict = typeof id;
 
 const en: Dict = {
   meta: { title: 'ADV Solution – Altair Deneb Vega', description: 'Your digital partner for portfolio websites, company profiles, functional systems, and e-commerce.' },
-  nav: { skip: 'Skip to content', main: 'Main menu', openSub: 'Open {name} submenu', lang: 'Language', home: 'Home', profil: 'Profile', informasi: 'Public Information', layanan: 'Services', publikasi: 'Publications', breadcrumb: 'Breadcrumb', menu: 'Menu' },
+  nav: { skip: 'Skip to content', main: 'Main menu', openSub: 'Open {name} submenu', lang: 'Language', home: 'Home', profil: 'Profile', informasi: 'Public Information', layanan: 'Services', publikasi: 'Publications', breadcrumb: 'Breadcrumb', menu: 'Menu',
+    search: 'Search', searchTitle: 'Find publications, articles, or other information', searchPh: 'Type a keyword…', searchBtn: 'SEARCH', close: 'Close', openMenu: 'Open menu', closeMenu: 'Close menu', langLabel: 'Choose language', viewAll: 'View all', learnMore: 'Learn more',
+    langNames: { id: 'Bahasa Indonesia', en: 'English' },
+    intro: { profil: 'Get to know ADV Solution: who we are, where we are headed, and how we work.', informasi: 'Public documents and information open to everyone.', layanan: 'Website solutions for your digital needs.', publikasi: 'The latest news, articles, and announcements from us.' },
+  },
   sub: {
     profil: { perusahaan: 'Company Profile', visi: 'Vision & Mission', struktur: 'Organization Structure', tupoksi: 'Duties & Functions' },
     informasi: { semua: 'All Information', berkala: 'Periodic Information', sertamerta: 'Immediate Information', setiapsaat: 'Always-Available Information', kebijakan: 'Policies', permohonan: 'Information Request' },
